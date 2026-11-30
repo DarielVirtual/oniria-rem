@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Insiders · Oniria</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#07080d">
+    <link rel="icon" type="image/svg+xml" href="assets/iconos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/iconos/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+
+    <link rel="preload" href="assets/fuentes/unbounded.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/fuentes/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/navegacion.css">
+    <link rel="stylesheet" href="css/insiders.css">
+
+    <script src="js/sesion.js"></script>
+    <script>Sesion.exigir();</script>
+</head>
+
+<!-- =========================================================
+     INSIDERS · lector de la Biblioteca con efecto parallax
+     Se abre desde la Biblioteca: insiders.html?cap=1, ?cap=2…
+     Las escenas, capas y textos están en js/insiders.js
+========================================================== -->
+
+<body class="interior insiders-pagina" data-pagina="biblioteca">
+
+    <div id="navegacion"></div>
+
+    <div class="lectura__progreso" aria-hidden="true"><span></span></div>
+
+    <nav class="episodios" id="episodios" aria-label="Episodios de Insiders"></nav>
+
+    <main class="lectura" id="lectura">
+        <div id="escenas"></div>
+        <footer class="fin" id="fin"></footer>
+    </main>
+
+    <script src="js/economia.js"></script>
+    <script src="js/navegacion.js"></script>
+    <script src="js/logros.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/explora.js"></script>
+    <script src="js/insiders.js"></script>
+    <script src="js/vidrio.js"></script>
+    <script src="js/registrar-sw.js"></script>
+</body>
+
+</html>

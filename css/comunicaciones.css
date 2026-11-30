@@ -1,0 +1,527 @@
+/* =========================================================
+   ONIRIA · SALA DE COMUNICACIONES (contacto)
+   Misma estética, efectos reducidos: lo importante es el formulario.
+   ========================================================= */
+
+.comunicaciones {
+    min-height: calc(100dvh - 160px);
+    padding: clamp(24px, 6vh, 64px) clamp(14px, 4vw, 48px);
+    background: var(--color-principal) url("../assets/img/comunicaciones/comunicaciones_fondo.webp") center bottom / cover no-repeat;
+}
+
+
+/* ---------- PANEL PRINCIPAL: LA RADIO ----------
+   El cuerpo de la radio (assets/img/comunicaciones/radio/cuerpo.webp)
+   se estira con border-image: las esquinas no se deforman y el panel
+   crece con el formulario. Antena, perillas, bocina, botones y patas
+   son piezas sueltas encima. --r = escala (1 = tamaño del dibujo). */
+
+.consola {
+    --r: 0.72;
+    --tinta-radio: #3a2210;
+    --tinta-radio-suave: rgba(58, 34, 16, 0.72);
+    position: relative;
+    max-width: 1080px;
+    margin: calc(70px * var(--r)) auto calc(60px * var(--r));
+    padding: clamp(20px, 3vw, 34px) clamp(16px, 4vw, 48px) calc(120px * var(--r) + 18px);
+
+    border: calc(56px * var(--r)) solid transparent;
+    border-image-source: url("../assets/img/comunicaciones/radio/cuerpo.webp");
+    border-image-slice: 150 fill;
+    border-image-width: calc(150px * var(--r));
+    border-image-repeat: stretch;
+    background: none;
+    color: var(--tinta-radio);
+    filter: drop-shadow(0 24px 40px rgba(3, 8, 20, 0.55));
+}
+
+.radio-pieza {
+    position: absolute;
+    z-index: 1;
+    height: auto;
+    pointer-events: none;
+}
+
+.radio-pieza--antena         { left: calc(44px * var(--r));  top: calc(-113px * var(--r)); width: calc(58px * var(--r)); }
+.radio-pieza--perilla-chica  { right: calc(312px * var(--r)); top: calc(-97px * var(--r));  width: calc(152px * var(--r)); }
+.radio-pieza--perilla-grande { right: calc(62px * var(--r));  top: calc(-113px * var(--r)); width: calc(210px * var(--r)); }
+.radio-pieza--pata           { left: calc(39px * var(--r));   bottom: calc(-96px * var(--r)); width: calc(90px * var(--r)); }
+.radio-pieza--pata-der       { right: calc(49px * var(--r));  bottom: calc(-100px * var(--r)); width: calc(90px * var(--r)); }
+.radio-pieza--bocina         { right: calc(56px * var(--r));  top: calc(5px * var(--r));     width: calc(200px * var(--r)); }
+.radio-pieza--botones        { left: calc(56px * var(--r));   bottom: calc(-14px * var(--r)); width: calc(466px * var(--r)); }
+
+/* La bocina vibra cuando el mensaje ya tiene señal completa */
+.consola:has(.senal.es-lista) .radio-pieza--bocina {
+    animation: bocina 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes bocina {
+    to { transform: scale(1.06); }
+}
+
+/* Los títulos dejan libre el lugar de la bocina */
+.consola__senal,
+.consola h1 {
+    padding-inline: calc(220px * var(--r));
+}
+
+@media (max-width: 1100px) {
+    .consola { --r: 0.6; }
+}
+
+@media (max-width: 780px) {
+    .consola { --r: 0.4; }
+    .consola__senal,
+    .consola h1 {
+        padding-inline: 0 calc(230px * var(--r));
+        text-align: left;
+        justify-content: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .consola:has(.senal.es-lista) .radio-pieza--bocina { animation: none; }
+}
+
+/* Indicador "Línea abierta" con luz que parpadea suave */
+.consola__senal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #6b3a12;
+}
+
+.consola__senal span {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e0422b;
+    box-shadow: 0 0 10px rgba(224, 66, 43, 0.8);
+    animation: senal 2.4s ease-in-out infinite;
+}
+
+@keyframes senal {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.25; }
+}
+
+.consola h1 {
+    margin: 12px 0 clamp(24px, 4vw, 40px);
+    text-align: center;
+    font-size: clamp(1.5rem, 3.6vw, 2.4rem);
+    line-height: 1.25;
+}
+
+.consola__cuerpo {
+    display: grid;
+    grid-template-columns: 0.8fr 1fr;
+    align-items: start;
+    gap: clamp(24px, 6vw, 90px);
+}
+
+
+/* ---------- SERVICIOS ---------- */
+
+.consola h1 {
+    color: #2b170a;
+}
+
+/* Servicios: la "pantalla" oscura de la radio */
+.servicios {
+    padding: 22px 24px;
+    border: 3px solid #754c29;
+    border-radius: 22px;
+    background: radial-gradient(120% 90% at 30% 0%, #4a2c12, #2b190b);
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
+    color: #f6e7c8;
+}
+
+.servicios h2 {
+    margin-bottom: 14px;
+    text-align: center;
+    font-family: var(--fuente-subtitulos);
+    font-size: 1.15rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.servicios ul {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+
+.servicios li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--fuente-subtitulos);
+    font-size: 1.02rem;
+}
+
+.servicios img {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    transition: transform 0.3s ease;
+}
+
+.servicios li:hover img {
+    transform: rotate(-8deg) scale(1.12);
+}
+
+
+/* ---------- FORMULARIO CON LÍNEAS ---------- */
+
+.formulario {
+    display: grid;
+    gap: 18px;
+}
+
+.linea {
+    position: relative;
+}
+
+.linea label {
+    display: block;
+    font-family: var(--fuente-subtitulos);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.linea input,
+.linea select,
+.linea textarea {
+    width: 100%;
+    padding: 8px 2px;
+    border: none;
+    border-bottom: 2px solid rgba(58, 34, 16, 0.6);
+    border-radius: 0;
+    background: transparent;
+    color: var(--tinta-radio);
+    resize: vertical;
+    transition: border-color 0.25s ease;
+}
+
+.linea select {
+    appearance: none;
+    cursor: pointer;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e5b84b' stroke-width='2'/%3E%3C/svg%3E") right 4px center no-repeat;
+}
+
+.linea select option {
+    background: var(--color-principal);
+}
+
+.linea input:focus,
+.linea select:focus,
+.linea textarea:focus {
+    outline: none;
+    border-bottom-color: #2b170a;
+    box-shadow: 0 2px 0 #2b170a;
+}
+
+.formulario__error {
+    min-height: 1.2em;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #8e1f1f;
+}
+
+.formulario .boton {
+    justify-self: start;
+    min-width: 220px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+
+/* ---------- CONFIRMACIÓN ---------- */
+
+.enviado {
+    padding: 8px 4px;
+}
+
+.enviado h2 {
+    margin: 8px 0 12px;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    color: #5e3713;
+}
+
+.consola .antetitulo,
+.consola .aviso {
+    color: var(--tinta-radio-suave);
+}
+
+.enviado .aviso {
+    margin-bottom: 16px;
+}
+
+.enviado:focus {
+    outline: none;
+}
+
+
+/* ---------- CELULAR ---------- */
+
+@media (max-width: 780px) {
+    .consola__cuerpo {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario .boton {
+        justify-self: stretch;
+    }
+}
+
+
+/* Correo directo del estudio (js/contacto.js) */
+.formulario__directo {
+    margin-top: 14px;
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.9rem;
+    color: var(--tinta-radio-suave);
+}
+
+.formulario__directo a,
+.enviado a {
+    color: #5e3713;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+
+/* ---------- DIAL: sintoniza tu proyecto ---------- */
+
+.dial {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.dial legend {
+    margin-bottom: 10px;
+    font-family: var(--fuente-subtitulos);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.dial__opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+}
+
+.dial__opciones input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.dial__opciones label {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #754c29;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+    color: #f6e7c8;
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(.2, 1.3, .4, 1), box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.dial__freq {
+    font-family: ui-monospace, "Courier New", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: #e9c99a;
+}
+
+.dial__freq::after {
+    content: " FM";
+}
+
+.dial__opciones label:hover {
+    transform: translateY(-2px);
+    background: #85582f;
+}
+
+/* Botón presionado: se hunde y se enciende */
+.dial__opciones input:checked + label {
+    background: #3f2410;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.45), 0 0 0 2px #e5b84b;
+    transform: translateY(1px);
+}
+
+.dial__opciones input:checked + label .dial__freq {
+    color: #f4d77b;
+}
+
+/* Luz de "en el aire" en la opción elegida */
+.dial__opciones input:checked + label::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff5470;
+    box-shadow: 0 0 10px #ff5470;
+    animation: al-aire 1.4s ease-in-out infinite;
+}
+
+@keyframes al-aire {
+    50% { opacity: 0.35; }
+}
+
+.dial__opciones input:focus-visible + label {
+    outline: 2px solid #2b170a;
+    outline-offset: 2px;
+}
+
+
+/* ---------- MEDIDOR DE SEÑAL ---------- */
+
+.senal {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.senal__barras {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 26px;
+}
+
+.senal__barras i {
+    width: 5px;
+    border-radius: 2px;
+    background: rgba(58, 34, 16, 0.2);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.senal__barras i:nth-child(1)  { height: 20%; }
+.senal__barras i:nth-child(2)  { height: 28%; }
+.senal__barras i:nth-child(3)  { height: 35%; }
+.senal__barras i:nth-child(4)  { height: 42%; }
+.senal__barras i:nth-child(5)  { height: 50%; }
+.senal__barras i:nth-child(6)  { height: 57%; }
+.senal__barras i:nth-child(7)  { height: 64%; }
+.senal__barras i:nth-child(8)  { height: 71%; }
+.senal__barras i:nth-child(9)  { height: 78%; }
+.senal__barras i:nth-child(10) { height: 85%; }
+.senal__barras i:nth-child(11) { height: 92%; }
+.senal__barras i:nth-child(12) { height: 100%; }
+
+.senal__barras i.es-encendida {
+    background: #d8541f;
+    box-shadow: 0 0 8px rgba(216, 84, 31, 0.55);
+}
+
+/* Cuando todo está listo, las barras bailan */
+.senal.es-lista .senal__barras i {
+    animation: ecualizador 0.9s ease-in-out infinite alternate;
+}
+
+.senal.es-lista .senal__barras i:nth-child(odd) { animation-delay: -0.3s; }
+.senal.es-lista .senal__barras i:nth-child(3n) { animation-delay: -0.6s; }
+
+@keyframes ecualizador {
+    to { transform: scaleY(0.55); }
+}
+
+.senal__barras i {
+    transform-origin: bottom;
+}
+
+.senal__texto {
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.85rem;
+    color: var(--tinta-radio-suave);
+}
+
+.senal.es-lista .senal__texto {
+    color: #a83a12;
+    font-weight: 600;
+}
+
+.consola .transmitir {
+    box-shadow: 0 4px 0 #8a6420, 0 10px 18px rgba(58, 34, 16, 0.3);
+}
+
+
+/* ---------- TRANSMITIR ---------- */
+
+.transmitir {
+    gap: 10px;
+}
+
+.transmitir__antena {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(.2, 1.4, .4, 1);
+}
+
+.transmitir:hover .transmitir__antena {
+    transform: rotate(-14deg) scale(1.15);
+}
+
+.transmitir:disabled {
+    opacity: 0.7;
+    cursor: progress;
+}
+
+.onda-radio,
+.luz-radio {
+    position: fixed;
+    z-index: 3000;
+    pointer-events: none;
+    border-radius: 50%;
+}
+
+.onda-radio {
+    width: 60px;
+    height: 60px;
+    border: 1.5px solid rgba(244, 215, 123, 0.9);
+}
+
+.onda-centro {
+    position: fixed;
+    z-index: 3000;
+    pointer-events: none;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--color-brillo);
+    box-shadow: 0 0 12px rgba(244, 215, 123, 0.9);
+}
+
+.luz-radio {
+    width: 26px;
+    height: 26px;
+    background: radial-gradient(circle, #fff 0 20%, rgba(244, 215, 123, 0.9) 35%, rgba(244, 215, 123, 0) 70%);
+    box-shadow: 0 0 30px 10px rgba(244, 215, 123, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .senal.es-lista .senal__barras i,
+    .dial__opciones input:checked + label::after {
+        animation: none;
+    }
+}

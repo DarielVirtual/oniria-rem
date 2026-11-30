@@ -1,0 +1,94 @@
+{
+  "id": "./",
+  "name": "Oniria REM Corporation",
+  "short_name": "Oniria",
+  "description": "El edificio de Oniria REM Corporation: lee relatos, novelas y cómics, mira animaciones, juega en el Laboratorio y gana tokens.",
+  "lang": "es-MX",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11162b",
+  "theme_color": "#11162b",
+  "icons": [
+    {
+      "src": "assets/iconos/icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/iconos/icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/iconos/icono-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "entertainment",
+    "books"
+  ],
+  "screenshots": [
+    {
+      "src": "assets/capturas/portada-ancha.webp",
+      "sizes": "1280x800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "La portada de Oniria: el edificio de noche junto a la fábrica"
+    },
+    {
+      "src": "assets/capturas/recepcion-movil.webp",
+      "sizes": "540x1170",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "La recepción con tus tokens y logros"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Biblioteca",
+      "url": "./biblioteca.html",
+      "icons": [
+        {
+          "src": "assets/iconos/icono-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Laboratorio",
+      "url": "./laboratorio.html",
+      "icons": [
+        {
+          "src": "assets/iconos/icono-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Proyecciones",
+      "url": "./proyecciones.html",
+      "icons": [
+        {
+          "src": "assets/iconos/icono-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Mi perfil",
+      "url": "./perfil.html",
+      "icons": [
+        {
+          "src": "assets/iconos/icono-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+/* =========================================================
+   ONIRIA · MODO LECTURA
+   Páginas de papel para leer novelas y relatos.
+   Papel #f4f0e8, tinta #29232d, letra Literata.
+   ========================================================= */
+
+.lectura-pagina {
+    --papel: #f4f0e8;
+    --tinta: #29232d;
+    --tinta-suave: rgba(41, 35, 45, 0.66);
+    --tinta-tenue: rgba(41, 35, 45, 0.16);
+    --fuente-libro: "Literata", Georgia, "Times New Roman", serif;
+    background: var(--papel);
+    color: var(--tinta);
+}
+
+/* El círculo de entrada/salida de página toma el color del papel */
+.lectura-pagina::selection,
+.lectura-pagina ::selection {
+    background: rgba(41, 35, 45, 0.18);
+}
+
+
+/* ---------- Progreso de lectura ---------- */
+
+.lectura-progreso {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 130;
+    height: 3px;
+    pointer-events: none;
+}
+
+.lectura-progreso span {
+    display: block;
+    height: 100%;
+    background: var(--tinta);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+
+/* ---------- Columna de texto ---------- */
+
+.lectura {
+    --escala: 1;
+    width: min(100% - 40px, 38rem);
+    margin: 0 auto;
+    padding: clamp(28px, 6vh, 64px) 0 clamp(60px, 12vh, 120px);
+    font-family: var(--fuente-libro);
+}
+
+
+/* ---------- Encabezado con ilustración ---------- */
+
+.encabezado {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    margin-bottom: clamp(32px, 6vh, 56px);
+    text-align: center;
+}
+
+.encabezado__arte {
+    width: min(100%, 460px);
+    height: auto;
+    margin-bottom: 18px;
+    animation: tinta 1.4s var(--curva-salida) both;
+}
+
+@keyframes tinta {
+    from { opacity: 0; filter: blur(6px); transform: translateY(8px); }
+    to   { opacity: 1; filter: none; transform: none; }
+}
+
+.encabezado__numero {
+    margin: 0;
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+}
+
+.encabezado__titulo {
+    margin: 0;
+    font-family: var(--fuente-libro);
+    font-size: clamp(1.7rem, 4.2vw, 2.4rem);
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.encabezado__meta {
+    margin: 6px 0 0;
+    font-style: italic;
+    color: var(--tinta-suave);
+}
+
+.encabezado__herramientas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--tinta-tenue);
+    width: 100%;
+    font-family: var(--fuente-subtitulos);
+}
+
+/* Índice de capítulos */
+.indice {
+    position: relative;
+}
+
+.indice summary,
+.tamano button,
+.boton-libro {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid rgba(41, 35, 45, 0.28);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--tinta);
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--mov-corto) ease, color var(--mov-corto) ease, border-color var(--mov-corto) ease;
+}
+
+.indice summary {
+    list-style: none;
+}
+
+.indice summary::-webkit-details-marker {
+    display: none;
+}
+
+.indice summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform var(--mov-corto) ease;
+}
+
+.indice[open] summary::after {
+    transform: translateY(2px) rotate(-135deg);
+}
+
+.indice summary:hover,
+.tamano button:hover:not(:disabled),
+.boton-libro:hover {
+    background: rgba(41, 35, 45, 0.08);
+    border-color: var(--tinta);
+}
+
+.indice ol {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    z-index: 20;
+    width: min(88vw, 360px);
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    background: #fbf8f2;
+    border: 1px solid var(--tinta-tenue);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(41, 35, 45, 0.18);
+    transform: translateX(-50%);
+    text-align: left;
+}
+
+.indice a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 2px 12px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--tinta);
+    text-decoration: none;
+}
+
+.indice a:hover,
+.indice a:focus-visible {
+    background: rgba(41, 35, 45, 0.07);
+}
+
+.indice a[aria-current="page"] {
+    background: var(--tinta);
+    color: var(--papel);
+}
+
+.indice__num {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.indice__titulo {
+    font-family: var(--fuente-libro);
+    font-style: italic;
+}
+
+.indice__precio {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+.tamano {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.tamano button {
+    justify-content: center;
+    min-width: 48px;
+    padding: 8px 12px;
+}
+
+.tamano button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+
+/* ---------- El texto ---------- */
+
+.prosa {
+    font-size: calc(clamp(1.06rem, 0.98rem + 0.35vw, 1.2rem) * var(--escala));
+    line-height: 1.72;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    text-wrap: pretty;
+}
+
+/* Texto justificado: la columna queda pareja a los dos lados,
+   centrada en la página como en un libro impreso */
+.prosa p {
+    margin: 0;
+    text-indent: 1.5em;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.prosa p.inicio {
+    text-indent: 0;
+}
+
+/* Capitular: la primera letra del capítulo */
+.prosa p.inicio:first-child::first-letter {
+    float: left;
+    margin: 0.04em 0.08em 0 0;
+    font-size: 3.5em;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 0.82;
+}
+
+/* Rótulo de lugar y hora entre escenas */
+.prosa .lugar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 2.2em 0 1.4em;
+    text-indent: 0;
+    font-size: 0.86em;
+    font-style: italic;
+    letter-spacing: 0.02em;
+    color: var(--tinta-suave);
+}
+
+/* Cambio de escena: tres puntos centrados */
+.prosa .separador {
+    height: auto;
+    margin: 1.6em 0;
+    border: 0;
+    text-align: center;
+    color: var(--tinta-suave);
+}
+
+.prosa .separador::before {
+    content: "•   •   •";
+    white-space: pre;
+    font-size: 0.9em;
+}
+
+.prosa .lugar::before,
+.prosa .lugar::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--tinta-tenue);
+}
+
+.prosa .lugar span {
+    flex: none;
+    max-width: 80%;
+    text-align: center;
+}
+
+/* Aparece suave al llegar (solo la primera vez) */
+.prosa p.por-ver {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.prosa p.por-ver.visto {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.7s ease, transform 0.7s var(--curva-salida);
+}
+
+.prosa--previa {
+    -webkit-mask-image: linear-gradient(#000 40%, transparent);
+    mask-image: linear-gradient(#000 40%, transparent);
+}
+
+
+/* ---------- Pie: capítulos, fin y créditos ---------- */
+
+.pie-libro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: clamp(40px, 8vh, 72px);
+    padding-top: 24px;
+    border-top: 1px solid var(--tinta-tenue);
+}
+
+.pie-libro:empty {
+    display: none;
+}
+
+.pie-libro .boton-libro--lleno {
+    margin-left: auto;
+}
+
+.boton-libro--lleno {
+    background: var(--tinta);
+    border-color: var(--tinta);
+    color: var(--papel);
+}
+
+.boton-libro--lleno:hover {
+    background: #3d3443;
+    border-color: #3d3443;
+}
+
+.fin-libro {
+    display: grid;
+    justify-items: center;
+    gap: 22px;
+    margin-top: clamp(48px, 10vh, 96px);
+    text-align: center;
+}
+
+.fin-libro__marca {
+    margin: 0;
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.fin-libro__marca::before,
+.fin-libro__marca::after {
+    content: "";
+    display: block;
+    width: 9px;
+    height: 9px;
+    margin: 14px auto;
+    border: 1.5px solid var(--tinta-suave);
+    transform: rotate(45deg);
+}
+
+.fin-libro__logo {
+    width: min(70%, 260px);
+    height: auto;
+    opacity: 0.9;
+}
+
+.creditos-libro {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 22px 0;
+    border-top: 1px solid var(--tinta-tenue);
+    border-bottom: 1px solid var(--tinta-tenue);
+}
+
+.creditos-libro dt {
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+}
+
+.creditos-libro dd {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+}
+
+.creditos-libro strong {
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-style: italic;
+}
+
+.creditos-libro span {
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.85rem;
+    color: var(--tinta-suave);
+}
+
+
+/* ---------- Capítulo bloqueado ---------- */
+
+.bloqueo-libro {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    margin-top: 20px;
+    padding: 28px 20px;
+    border: 1px solid var(--tinta-tenue);
+    border-radius: 14px;
+    text-align: center;
+    font-family: var(--fuente-subtitulos);
+}
+
+.bloqueo-libro p {
+    margin: 0;
+}
+
+.bloqueo-libro__botones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.bloqueo-libro__mensaje a,
+.enlace-libro {
+    color: var(--tinta);
+    font-weight: 600;
+}
+
+.enlace-libro {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+
+/* ---------- Movimiento reducido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .encabezado__arte {
+        animation: none;
+    }
+}

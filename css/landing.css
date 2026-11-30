@@ -1,0 +1,822 @@
+/* =========================================================
+   ONIRIA · LANDING (exterior del edificio)
+   ========================================================= */
+
+body.landing {
+    background: #0b0e1d;
+}
+
+html:has(body.landing) {
+    scroll-behavior: smooth;
+}
+
+
+/* ---------- ESCENA Y CAPAS ---------- */
+
+.escena {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    /* las capas se miden con cqw/cqh: 1cqw = 1% del ancho de la escena */
+    container-type: size;
+    /* punto hacia donde "entra la cámara" en la transición (el edificio) */
+    transform-origin: 76% 58%;
+    transition: transform 1.4s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+/* Cada capa es un poco más grande que la pantalla (108 %) para que,
+   al moverse con el parallax, nunca se vean los bordes. Todas las
+   ilustraciones originales miden 1920 × 1080 y cubren la escena como
+   lo haría object-fit: cover ("lienzo").
+
+   Para no gastar memoria de video en zonas transparentes, cada capa usa
+   solo el recorte donde hay dibujo (carpeta exterior/recortes) y en
+   index.html indica dónde va dentro del lienzo de 1920 × 1080:
+     --rx, --ry  esquina superior izquierda (fracción de 0 a 1)
+     --rw, --rh  ancho y alto del recorte (fracción de 0 a 1)
+   Una imagen completa de 1920 × 1080 no necesita estas variables.
+   Esto es importante en pantallas muy grandes (4K, proyectores): con
+   quince capas a pantalla completa la tarjeta de video se queda sin
+   memoria y deja de dibujar pedazos de la escena. */
+.capa {
+    /* tamaño y posición del lienzo de 1920 × 1080 */
+    --lienzo-ancho: max(108cqw, 192cqh);
+    --lienzo-alto: max(60.75cqw, 108cqh);
+    --lienzo-x: calc(-4cqw + (108cqw - var(--lienzo-ancho)) * var(--centro-x, 0.5));
+    --lienzo-y: calc(-4cqh + (108cqh - var(--lienzo-alto)) * 0.5);
+
+    position: absolute;
+    left: calc(var(--lienzo-x) + var(--rx, 0) * var(--lienzo-ancho));
+    top: calc(var(--lienzo-y) + var(--ry, 0) * var(--lienzo-alto));
+    width: calc(var(--rw, 1) * var(--lienzo-ancho));
+    max-width: none;
+    height: calc(var(--rh, 1) * var(--lienzo-alto));
+    object-fit: fill;
+
+    user-select: none;
+    pointer-events: none;
+    will-change: transform;
+}
+
+
+/* ---------- MOVIMIENTO AMBIENTAL ----------
+   Funciona en todos los dispositivos (también en iPhone), sin mouse.
+   Usa "translate", así no choca con el movimiento del mouse (que usa "transform").
+   Se mide en cqw/cqh (escena) y no en %, porque cada capa recortada
+   tiene un tamaño distinto. */
+
+/* Niebla que va y viene de lado a lado */
+.deriva         { animation: deriva 18s ease-in-out infinite alternate; }
+.deriva--lenta  { animation-duration: 26s; animation-direction: alternate-reverse; }
+
+@keyframes deriva {
+    from { translate: -1.62cqw 0; }
+    to   { translate:  1.62cqw 0; }
+}
+
+/* Nubes muy lentas */
+.nubes { animation: deriva 40s ease-in-out infinite alternate; }
+
+/* Nubes cercanas: algo más rápidas que las del fondo */
+.nubes--cerca { animation-duration: 28s; animation-direction: alternate-reverse; }
+
+/* El castillo flota sobre su nube, muy despacio */
+.flota-suave { animation: flota-suave 9s ease-in-out infinite; }
+
+@keyframes flota-suave {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -0.76cqh; }
+}
+
+/* El humo de la fábrica sube y se desvanece */
+.humo {
+    animation: humo 7s ease-in-out infinite alternate;
+}
+
+@keyframes humo {
+    from { translate: 0 0.65cqh;  opacity: 0.75; }
+    to   { translate: -1.3cqw -1.51cqh; opacity: 1; }
+}
+
+/* El ovni flota arriba y abajo */
+.flota { animation: flota 6s ease-in-out infinite; }
+
+@keyframes flota {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0.65cqw -1.73cqh; }
+}
+
+/* La luna brilla suavemente */
+.capa--luna { animation: brillo 7s ease-in-out infinite; }
+
+/* En celulares el brillo queda fijo (animar la sombra de una imagen grande gasta batería) */
+@media (pointer: coarse) {
+    .capa--luna {
+        animation: none;
+        filter: drop-shadow(0 0 16px rgba(244, 215, 123, 0.4));
+    }
+}
+
+@keyframes brillo {
+    0%, 100% { filter: drop-shadow(0 0 0 rgba(244, 215, 123, 0)); }
+    50%      { filter: drop-shadow(0 0 22px rgba(244, 215, 123, 0.55)); }
+}
+
+
+/* ---------- ESCENA: brillo del edificio y avance al bajar ---------- */
+
+/* Al bajar, la escena se acerca un poco y se oscurece (--avance lo pone js/landing.js) */
+.escena {
+    scale: calc(1 + var(--avance, 0) * 0.06);
+}
+
+/* Al pasar el mouse por "Entrar", el edificio se ilumina */
+.capa--edificio {
+    transition: filter 0.9s ease;
+}
+
+.atrayendo .capa--edificio {
+    filter: brightness(1.18) drop-shadow(0 0 40px rgba(244, 215, 123, 0.45));
+}
+
+/* Polvo de sueños (canvas) */
+.polvo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Velo: oscurece detrás del texto para que siempre se lea */
+.velo-escena {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 52% 58% at 39% 54%, rgba(9, 11, 21, 0.62), rgba(9, 11, 21, 0.18) 62%, transparent 80%),
+        linear-gradient(to top, rgba(9, 11, 21, 0.7), transparent 38%),
+        linear-gradient(to bottom, rgba(9, 11, 21, 0.45), transparent 18%);
+    transition: background-color 0.9s ease;
+}
+
+.velo-escena::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #0b0e1d;
+    opacity: calc(var(--avance, 0) * 0.85);
+}
+
+.atrayendo .velo-escena {
+    background-color: rgba(9, 11, 21, 0.18);
+}
+
+
+/* ---------- UNIDAD DE MEDIDA ----------
+   Todo se mide en "u": la portada es un cuadro de 1440 × 900 que se
+   escala con la pantalla. En celular, 1u = 1px. */
+
+.landing {
+    --u: min(calc(100vw / 1440), calc(100vh / 900));
+}
+
+
+/* ---------- BARRA SUPERIOR ---------- */
+
+.portada-barra {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: max(calc(22 * var(--u)), env(safe-area-inset-top)) calc(44 * var(--u)) 0;
+    pointer-events: none;
+    transition: transform 0.45s cubic-bezier(.2, .8, .2, 1), opacity 0.45s ease;
+}
+
+/* Al bajar se esconde; al subir regresa */
+.barra-oculta .portada-barra {
+    transform: translateY(-120%);
+    opacity: 0;
+}
+
+.portada-barra > * {
+    pointer-events: auto;
+}
+
+.portada-logo {
+    justify-self: start;
+    display: block;
+    width: clamp(120px, calc(170 * var(--u)), 220px);
+}
+
+.portada-logo img,
+.portada-logo picture {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 14px rgba(9, 11, 21, 0.5));
+}
+
+/* Píldora de vidrio con las secciones */
+.portada-nav,
+.portada-acceso,
+.boton-cristal {
+    background: var(--vl-fondo);
+    -webkit-backdrop-filter: var(--vl-filtro);
+    backdrop-filter: var(--vl-filtro);
+    box-shadow: var(--vl-borde);
+    color: var(--vl-tinta);
+}
+
+.portada-nav {
+    display: flex;
+    align-items: center;
+    gap: calc(40 * var(--u));
+    height: max(42px, calc(50 * var(--u)));
+    padding: 0 calc(34 * var(--u));
+    border-radius: 999px;
+}
+
+.portada-nav a,
+.portada-nav button {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-family: var(--fuente-subtitulos);
+    font-size: max(14px, calc(17 * var(--u)));
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Subrayado dorado que crece al pasar el mouse */
+.portada-nav a::after,
+.portada-nav button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-brillo);
+    transform: scaleX(0);
+    transition: transform 0.3s cubic-bezier(.2, .8, .2, 1);
+}
+
+.portada-nav a:hover,
+.portada-nav button:hover {
+    color: #fff;
+}
+
+.portada-nav a:hover::after,
+.portada-nav button:hover::after {
+    transform: scaleX(1);
+}
+
+.portada-acceso {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: max(42px, calc(48 * var(--u)));
+    padding: 0 calc(22 * var(--u)) 0 calc(18 * var(--u));
+    border: 0;
+    border-radius: 999px;
+    font-family: var(--fuente-subtitulos);
+    font-size: max(14px, calc(16.5 * var(--u)));
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.25s ease, --vl-aclarar 0.25s ease;
+}
+
+.portada-acceso:hover,
+.boton-cristal:hover {
+    --vl-aclarar: 0.14;
+    transform: translateY(-2px);
+}
+
+.portada-acceso svg {
+    flex: none;
+}
+
+
+/* ---------- PORTADA ---------- */
+
+.portada {
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.portada__copia {
+    position: absolute;
+    left: calc(50% - 170 * var(--u));
+    top: 52%;
+    width: calc(860 * var(--u));
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.portada__kicker {
+    font-family: var(--fuente-subtitulos);
+    font-size: max(11px, calc(15 * var(--u)));
+    font-weight: 600;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--color-brillo);
+    text-shadow: 0 2px 14px rgba(9, 11, 21, 0.8);
+}
+
+.portada__titulo {
+    margin-top: calc(18 * var(--u));
+    font-family: var(--fuente-titulos);
+    font-size: calc(86 * var(--u));
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: #fff;
+    text-shadow: 0 calc(4 * var(--u)) calc(26 * var(--u)) rgba(30, 20, 80, 0.55);
+}
+
+.portada__titulo .linea {
+    display: block;
+}
+
+/* "sueños" en oro con un brillo que lo recorre */
+.portada__titulo .linea--oro {
+    padding-bottom: 0.06em;
+    background: linear-gradient(100deg, #e5b84b 0 38%, #fff6d6 48%, #f4d77b 56%, #e5b84b 70% 100%);
+    background-size: 260% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 calc(4 * var(--u)) calc(22 * var(--u)) rgba(229, 184, 75, 0.35));
+    animation: brillo-oro 6s ease-in-out 2.5s infinite;
+}
+
+@keyframes brillo-oro {
+    0%, 50% { background-position: 100% 0; }
+    100%    { background-position: 0 0; }
+}
+
+.portada__texto {
+    max-width: 30em;
+    margin-top: calc(22 * var(--u));
+    font-size: max(15px, calc(19 * var(--u)));
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.86);
+    text-shadow: 0 2px 16px rgba(9, 11, 21, 0.9);
+}
+
+.portada__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(14 * var(--u));
+    margin-top: calc(34 * var(--u));
+}
+
+/* Esquina: desliza + sonido */
+.portada__esquina {
+    position: absolute;
+    right: calc(44 * var(--u));
+    bottom: calc(40 * var(--u));
+    display: flex;
+    align-items: center;
+    gap: calc(18 * var(--u));
+    font-family: var(--fuente-subtitulos);
+    font-size: max(11px, calc(12.5 * var(--u)));
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.82);
+    opacity: calc(1 - var(--avance, 0) * 3);
+}
+
+.portada__bajar {
+    padding: 12px 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.portada__bajar:hover {
+    color: var(--color-brillo);
+}
+
+.portada__esquina i {
+    width: 1px;
+    height: calc(26 * var(--u));
+    min-height: 20px;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- PISOS DEL EDIFICIO ---------- */
+
+.pisos {
+    position: relative;
+    z-index: 5;
+    padding: calc(40 * var(--u)) calc(44 * var(--u)) calc(90 * var(--u));
+    background: linear-gradient(to bottom, transparent, rgba(11, 14, 29, 0.6) 120px, rgba(11, 14, 29, 0.92) 70%);
+}
+
+.pisos__cabeza {
+    max-width: calc(1180 * var(--u));
+    margin: 0 auto calc(22 * var(--u));
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pisos__cabeza h2 {
+    font-family: var(--fuente-titulos);
+    font-size: max(22px, calc(34 * var(--u)));
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+}
+
+.pisos__todos {
+    font-family: var(--fuente-subtitulos);
+    font-size: max(14px, calc(19 * var(--u)));
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.86);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.pisos__todos span {
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+
+.pisos__todos:hover {
+    color: var(--color-brillo);
+}
+
+.pisos__todos:hover span {
+    transform: translateX(4px);
+}
+
+.pisos__fila {
+    max-width: calc(1180 * var(--u));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: calc(18 * var(--u));
+    perspective: 900px;
+}
+
+/* ---------- NOSOTROS Y PIE ---------- */
+
+.nosotros {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    padding: calc(70 * var(--u)) 20px calc(80 * var(--u));
+    text-align: center;
+    background: #0b0e1d;
+}
+
+.nosotros h2 {
+    max-width: 18ch;
+    font-family: var(--fuente-titulos);
+    font-size: max(24px, calc(42 * var(--u)));
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.nosotros > p:not(.portada__kicker) {
+    max-width: 60ch;
+    color: var(--texto-suave);
+    line-height: 1.7;
+}
+
+.nosotros__correo {
+    margin-top: 6px;
+    font-family: var(--fuente-subtitulos);
+    font-weight: 600;
+    color: var(--color-activo);
+}
+
+.portada-pie {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 28px 20px max(28px, env(safe-area-inset-bottom));
+    background: #0b0e1d;
+    border-top: 1px solid rgba(184, 167, 232, 0.14);
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.portada-pie p:first-child {
+    font-family: var(--fuente-titulos);
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+
+/* ---------- AVANCE EN VIDEO ---------- */
+
+.avance__panel {
+    max-width: 920px;
+}
+
+.avance__marco {
+    aspect-ratio: 16 / 9;
+    max-width: 100%;
+    margin-top: 14px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+}
+
+.avance__marco video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* ---------- PANTALLA DE CARGA ---------- */
+
+.cargador {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    display: grid;
+    place-items: center;
+    background: var(--color-principal);
+    transition: opacity 1s ease, visibility 0s linear 1s;
+}
+
+.cargador span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-brillo);
+    box-shadow: 0 0 18px rgba(244, 215, 123, 0.8);
+    animation: latido 1.2s ease-in-out infinite;
+}
+
+@keyframes latido {
+    50% { transform: scale(0.4); opacity: 0.4; }
+}
+
+.cargado .cargador {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* ---------- TRANSICIÓN "ENTRAR AL EDIFICIO" ---------- */
+
+.cortina {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: var(--color-principal);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.9s ease 0.5s;
+}
+
+.entrando .escena {
+    transform: scale(2.2);
+}
+
+.entrando .portada-barra,
+.entrando main,
+.entrando .polvo {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.entrando .cortina {
+    opacity: 1;
+}
+
+
+/* ---------- CELULAR EN VERTICAL ----------
+   Las capas son horizontales: aquí cada una muestra su propia zona
+   (la variable --pos-movil de cada imagen en index.html). */
+
+@media (orientation: portrait) {
+
+    .capa {
+        --centro-x: var(--pos-movil, 0.5);
+    }
+
+    .escena {
+        transform-origin: 60% 45%;
+    }
+}
+
+
+/* ---------- CELULAR Y TABLETA ANGOSTA ---------- */
+
+@media (max-width: 820px) {
+
+    .landing {
+        --u: 1px;
+    }
+
+    .portada-barra {
+        grid-template-columns: 1fr auto;
+        padding: max(14px, env(safe-area-inset-top)) 16px 0;
+    }
+
+    .portada-nav {
+        display: none;
+    }
+
+    .portada-acceso {
+        height: 42px;
+        padding: 0 16px 0 13px;
+        font-size: 14px;
+    }
+
+    .velo-escena {
+        background:
+            linear-gradient(to top, rgba(9, 11, 21, 0.92) 0%, rgba(9, 11, 21, 0.6) 42%, transparent 70%),
+            linear-gradient(to bottom, rgba(9, 11, 21, 0.45), transparent 18%);
+    }
+
+    .portada {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 0 20px 84px;
+    }
+
+    .portada__copia {
+        position: static;
+        width: auto;
+        transform: none;
+    }
+
+    .portada__titulo {
+        margin-top: 12px;
+        font-size: clamp(34px, 10.5vw, 52px);
+    }
+
+    .portada__texto {
+        margin-top: 14px;
+    }
+
+    .portada__acciones {
+        width: 100%;
+        margin-top: 22px;
+    }
+
+    .boton-portada,
+    .boton-cristal {
+        flex: 1 1 220px;
+        justify-content: space-between;
+    }
+
+    .boton-cristal {
+        justify-content: center;
+    }
+
+    .portada__esquina {
+        left: 20px;
+        right: 20px;
+        bottom: max(22px, env(safe-area-inset-bottom));
+        justify-content: center;
+        font-size: 11px;
+    }
+
+    .pisos {
+        padding: 28px 0 60px;
+    }
+
+    .pisos__cabeza {
+        flex-wrap: wrap;
+        padding: 0 20px;
+    }
+
+    .pisos__cabeza h2 {
+        font-size: 22px;
+    }
+
+    .nosotros {
+        padding-top: 44px;
+    }
+
+    .nosotros h2 {
+        font-size: 28px;
+    }
+
+    /* Fila que se desliza con el dedo */
+    .pisos__fila {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: min(64vw, 260px);
+        gap: 14px;
+        padding: 6px 20px 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 20px;
+        scrollbar-width: none;
+        perspective: none;
+    }
+
+    .pisos__fila::-webkit-scrollbar {
+        display: none;
+    }
+
+    .piso-tarjeta {
+        scroll-snap-align: start;
+    }
+
+    /* En pantallas táctiles la descripción siempre se ve */
+    .piso-tarjeta__info span {
+        max-height: 5em;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 1100px) and (min-width: 821px) {
+    .pisos__fila {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (hover: none) {
+    .piso-tarjeta__info span {
+        max-height: 5em;
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:has(body.landing) {
+        scroll-behavior: auto;
+    }
+
+    .portada__titulo .linea--oro,
+    .cargador span,
+    .sonido[aria-pressed="true"] .sonido__ondas {
+        animation: none;
+    }
+
+    .escena {
+        scale: none;
+    }
+
+    .piso-tarjeta,
+    .piso-tarjeta img {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .portada__titulo .linea--oro {
+        background: none;
+        color: CanvasText;
+    }
+}
+
+.portada-pie a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    text-underline-offset: 2px;
+}
+
+/* Mensajes del acceso (cuenta inexistente, correo repetido…) */
+.acceso__error {
+    min-height: 0;
+    margin: 0 0 10px;
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: #ffb4a8;
+}
+
+.acceso__error:empty {
+    display: none;
+}

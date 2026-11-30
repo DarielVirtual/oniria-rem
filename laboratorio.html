@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Laboratorio · Oniria</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#11162b">
+    <link rel="icon" type="image/svg+xml" href="assets/iconos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/iconos/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+
+    <!-- Fuentes con prioridad: se descargan desde el inicio (mejora la velocidad de carga) -->
+    <link rel="preload" href="assets/fuentes/unbounded.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/fuentes/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/navegacion.css">
+    <link rel="stylesheet" href="css/laboratorio.css">
+
+    <script src="js/sesion.js"></script>
+    <script>Sesion.exigir();</script>
+</head>
+
+<!-- =========================================================
+     LABORATORIO · Piso 3 · Experimentos del día
+     Aquí se ganan tokens gratis: ruleta diaria y trivia.
+     Los valores (premios, topes) están en js/economia.js.
+     Las preguntas de la trivia están en js/laboratorio.js.
+========================================================== -->
+
+<body class="interior" data-pagina="laboratorio">
+
+    <div id="navegacion"></div>
+
+    <main class="laboratorio">
+
+        <header class="lab-cabeza">
+            <p class="antetitulo">Laboratorio · Piso 3</p>
+            <!-- Oniris escondido detrás de una nube de cartón (js/oniris.js) -->
+            <div class="escondite escondite--laboratorio" data-oniris="hongo"></div>
+            <h1>Experimentos del día</h1>
+            <p class="lab-cabeza__texto">
+                Gira la ruleta, responde la trivia y juega Cazasueños para ganar tokens gratis.
+                Todo se reinicia cada día a medianoche.
+            </p>
+            <p class="lab-sin-red" id="sinRed" role="status" hidden>
+                Necesitas conexión a internet para jugar. Lo que ya desbloqueaste sigue disponible en la Biblioteca.
+            </p>
+        </header>
+
+        <div class="lab-mesa">
+
+            <!-- ===================== RULETA ===================== -->
+            <section class="lab-panel lab-panel--ruleta" aria-labelledby="tituloRuleta">
+                <h2 id="tituloRuleta">Ruleta diaria</h2>
+                <p class="lab-panel__nota">Un giro gratis al día. Solo da tokens.</p>
+
+                <div class="ruleta">
+                    <span class="ruleta__aguja" aria-hidden="true"></span>
+                    <svg class="ruleta__rueda" id="rueda" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+                </div>
+
+                <button class="boton boton--dorado" type="button" id="girar">Girar la ruleta</button>
+                <p class="lab-resultado" id="resultadoRuleta" role="status"></p>
+
+                <!-- Tabla de premios (las probabilidades se muestran tal cual) -->
+                <table class="premios">
+                    <caption>Tabla de premios</caption>
+                    <thead><tr><th scope="col">Premio</th><th scope="col">Probabilidad</th></tr></thead>
+                    <tbody id="tablaPremios"></tbody>
+                </table>
+                <p class="lab-panel__nota" id="promedioRuleta"></p>
+            </section>
+
+            <!-- ===================== TRIVIA ===================== -->
+            <section class="lab-panel lab-panel--trivia" aria-labelledby="tituloTrivia">
+                <h2 id="tituloTrivia">Trivia de Oniria</h2>
+                <p class="lab-panel__nota" id="notaTrivia"></p>
+                <div class="trivia" id="trivia" aria-live="polite"></div>
+            </section>
+
+        </div>
+
+        <!-- ===================== VIDEOJUEGO: CAZASUEÑOS (js/cazasuenos.js) ===================== -->
+        <section class="lab-panel lab-panel--juego" id="juego" aria-labelledby="tituloJuego">
+            <div class="juego-cabeza">
+                <div>
+                    <h2 id="tituloJuego">Cazasueños</h2>
+                    <p class="lab-panel__nota" id="notaJuego">Atrapa estrellas y lunas, esquiva las pesadillas. Mueve el atrapasueños con el mouse, el dedo o las flechas.</p>
+                </div>
+                <dl class="juego-marcador" aria-live="polite">
+                    <div><dt>Puntos</dt><dd id="juegoPuntos">0</dd></div>
+                    <div><dt>Vidas</dt><dd id="juegoVidas">♥♥♥</dd></div>
+                    <div><dt>Tiempo</dt><dd id="juegoTiempo">45</dd></div>
+                </dl>
+            </div>
+            <div class="juego-marco">
+                <canvas class="juego-lienzo" id="juegoLienzo" width="960" height="540" aria-label="Juego Cazasueños"></canvas>
+                <div class="juego-pantalla" id="juegoPantalla">
+                    <p class="juego-pantalla__titulo" id="juegoTitulo">¿Listo para soñar?</p>
+                    <p class="juego-pantalla__texto" id="juegoTexto"></p>
+                    <button class="boton boton--dorado" type="button" id="juegoEmpezar">Jugar</button>
+                </div>
+            </div>
+        </section>
+
+        <p class="lab-perfil">Tu avatar y tus logros ahora están en <a href="perfil.html">tu perfil</a> (toca tu personaje en la esquina).</p>
+
+    </main>
+
+    <div id="pie"></div>
+
+    <script src="js/economia.js"></script>
+    <script src="js/navegacion.js"></script>
+    <script src="js/logros.js"></script>
+    <script src="js/oniris.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/laboratorio.js"></script>
+    <script src="js/cazasuenos.js"></script>
+    <script src="js/vidrio.js"></script>
+    <script src="js/registrar-sw.js"></script>
+
+</body>
+
+</html>

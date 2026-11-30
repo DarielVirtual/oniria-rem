@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Página no encontrada · Oniria</title>
+    <meta name="description" content="Esta página no existe en Oniria REM Corporation.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#f4f0e8">
+
+    <!-- =====================================================
+         ERROR 404 · PÁGINA NO ENCONTRADA
+         -----------------------------------------------------
+         GitHub Pages muestra este archivo en CUALQUIER dirección
+         que no exista, aunque esté en una carpeta que tampoco
+         existe (por ejemplo .../Oniria/libros/x/y). Por eso esta
+         página no depende de css/ ni de rutas relativas: el estilo
+         va aquí mismo y el script de abajo busca la carpeta del
+         sitio para cargar la imagen, la tipografía y los enlaces.
+
+         Para cambiar la imagen: assets/img/error/error-404.webp
+         Para cambiar el texto o los botones: el <main> de abajo.
+    ====================================================== -->
+
+    <style>
+        :root {
+            --papel: #f4f0e8;
+            --tinta: #29232d;
+            --tinta-suave: #5e5566;
+            --interactivo: #7564b8;
+            --interactivo-oscuro: #5d4e9c;
+            --brillo: #f4d77b;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body { height: 100%; }
+
+        body {
+            margin: 0;
+            display: grid;
+            place-items: center;
+            min-height: 100svh;
+            padding: clamp(24px, 5vh, 64px) 16px;
+            background:
+                radial-gradient(ellipse 60% 45% at 50% 42%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+                var(--papel);
+            color: var(--tinta);
+            font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+            text-align: center;
+        }
+
+        main {
+            display: grid;
+            justify-items: center;
+            gap: clamp(14px, 2.4vh, 26px);
+            max-width: 640px;
+        }
+
+        .ilustracion {
+            display: block;
+            width: min(440px, 78vw, 52svh);
+            height: auto;
+            aspect-ratio: 873 / 1054;
+            animation: flota 6s ease-in-out infinite;
+        }
+
+        @keyframes flota {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-10px); }
+        }
+
+        .solo-lectores {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        p {
+            margin: 0;
+            max-width: 42ch;
+            font-size: clamp(1rem, 0.6vw + 0.85rem, 1.2rem);
+            line-height: 1.55;
+            color: var(--tinta-suave);
+        }
+
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .boton {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 0 24px;
+            border-radius: 999px;
+            border: 2px solid var(--interactivo);
+            font: inherit;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .boton--principal {
+            background: var(--interactivo);
+            color: #fff;
+        }
+
+        .boton--principal:hover { background: var(--interactivo-oscuro); border-color: var(--interactivo-oscuro); }
+
+        .boton--secundario {
+            background: transparent;
+            color: var(--interactivo-oscuro);
+        }
+
+        .boton--secundario:hover { background: rgba(117, 100, 184, 0.1); }
+
+        .boton:hover { transform: translateY(-2px); }
+
+        .boton:focus-visible {
+            outline: 3px solid var(--brillo);
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ilustracion { animation: none; }
+            .boton { transition: none; }
+            .boton:hover { transform: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+        <h1 class="solo-lectores">Error 404: página no encontrada</h1>
+
+        <img class="ilustracion" id="ilustracion" width="873" height="1054"
+             src="assets/img/error/error-404.webp"
+             alt="¡Oops! Un pequeño trabajador de Oniria con casco de obra, sentado en una nube junto a una X roja. 404, página no encontrada.">
+
+        <p>Esta puerta no lleva a ningún piso del edificio. Puede que el enlace esté mal escrito o que la página se haya mudado.</p>
+
+        <div class="acciones">
+            <a class="boton boton--principal" href="index.html" data-ruta="index.html">Volver a la entrada</a>
+            <a class="boton boton--secundario" href="recepcion.html" data-ruta="recepcion.html">Ir a la recepción</a>
+        </div>
+    </main>
+
+    <script>
+        /* Busca la carpeta del sitio: prueba cada carpeta de la dirección,
+           de la más profunda a la raíz, y se queda con la primera donde
+           exista manifest.json. Así funciona en GitHub Pages (con o sin
+           nombre de repositorio) y en cualquier otro servidor. */
+        (function () {
+            var partes = location.pathname.split('/').filter(Boolean);
+            if (partes.length && /\.\w+$/.test(partes[partes.length - 1])) partes.pop();   // quita "pagina.html"
+
+            var candidatas = [];
+            for (var i = partes.length; i >= 0; i--) candidatas.push('/' + partes.slice(0, i).join('/') + (i ? '/' : ''));
+
+            function existe(base) {
+                return fetch(base + 'manifest.json', { method: 'HEAD', cache: 'no-store' })
+                    .then(function (r) { return r.ok; })
+                    .catch(function () { return false; });
+            }
+
+            function usar(base) {
+                document.querySelectorAll('[data-ruta]').forEach(function (a) { a.href = base + a.dataset.ruta; });
+                var img = document.getElementById('ilustracion');
+                var ruta = base + 'assets/img/error/error-404.webp';
+                if (img.getAttribute('src') !== ruta) img.src = ruta;
+                var estilo = document.createElement('style');
+                estilo.textContent = '@font-face{font-family:"Space Grotesk";src:url("' + base +
+                    'assets/fuentes/space-grotesk.woff") format("woff");font-weight:300 700;font-display:swap}';
+                document.head.appendChild(estilo);
+            }
+
+            Promise.all(candidatas.map(existe)).then(function (resultados) {
+                var k = resultados.indexOf(true);
+                usar(k >= 0 ? candidatas[k] : '/');
+            });
+        })();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,363 @@
+/* =========================================================
+   ONIRIA · MI PERFIL
+   Usa los paneles y el editor del Laboratorio (laboratorio.css).
+   ========================================================= */
+
+.perfil {
+    background:
+        radial-gradient(70% 50% at 50% 0%, rgba(117, 100, 184, 0.35), transparent 70%),
+        linear-gradient(180deg, rgba(17, 22, 43, 0.6), rgba(17, 22, 43, 0.92)),
+        url("../assets/img/recepcion/biblioteca.webp") center 20% / cover no-repeat;
+}
+
+/* Tarjeta de presentación */
+.perfil-tarjeta {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(16px, 3vw, 32px);
+    padding: clamp(18px, 3vw, 30px);
+    border-radius: 24px;
+    border: 1px solid rgba(184, 167, 232, 0.22);
+    background:
+        radial-gradient(90% 120% at 0% 0%, rgba(244, 215, 123, 0.16), transparent 55%),
+        rgba(17, 22, 43, 0.7);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+    animation: perfil-entra 0.8s cubic-bezier(.2, 1.2, .35, 1) both;
+}
+
+@keyframes perfil-entra {
+    from { opacity: 0; transform: translateY(24px) scale(0.98); }
+}
+
+.perfil-tarjeta__avatar {
+    width: clamp(110px, 14vw, 160px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 0 3px var(--color-brillo), 0 0 40px rgba(244, 215, 123, 0.35);
+    animation: perfil-flota 6s ease-in-out infinite;
+}
+
+.perfil-tarjeta__avatar .avatar {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes perfil-flota {
+    50% { transform: translateY(-6px); }
+}
+
+.perfil-tarjeta__datos {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.perfil-tarjeta__datos h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    overflow-wrap: anywhere;
+}
+
+.perfil-tarjeta__titulo {
+    font-family: var(--fuente-subtitulos);
+    color: var(--color-activo);
+}
+
+.perfil-cifras {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-top: 8px;
+}
+
+.perfil-cifras li {
+    display: grid;
+}
+
+.perfil-cifras strong {
+    font-family: var(--fuente-titulos);
+    font-size: 1.5rem;
+    color: var(--color-brillo);
+}
+
+.perfil-cifras span {
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+.perfil-tarjeta__billetera {
+    align-self: start;
+    height: 50px;
+}
+
+/* Historial de tokens */
+.perfil-historial {
+    width: 100%;
+    max-width: 1100px;
+}
+
+.historial {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    margin: 12px 0 16px;
+}
+
+.historial__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(9, 11, 21, 0.35);
+}
+
+.historial__concepto {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.historial__fecha {
+    font-size: 0.82rem;
+    color: var(--texto-suave);
+}
+
+.historial__cantidad {
+    font-family: var(--fuente-subtitulos);
+    font-variant-numeric: tabular-nums;
+}
+
+.historial__cantidad.es-ganancia { color: #8fe3a4; }
+.historial__cantidad.es-gasto { color: #ff9db0; }
+
+.historial__vacio {
+    color: var(--texto-suave);
+}
+
+@media (max-width: 720px) {
+    .perfil-tarjeta {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .perfil-cifras {
+        justify-content: center;
+    }
+
+    .perfil-tarjeta__billetera {
+        align-self: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .perfil-tarjeta,
+    .perfil-tarjeta__avatar {
+        animation: none;
+    }
+}
+
+
+/* ---------- HOGAR DE LOS ONIRIS (js/oniris.js) ---------- */
+
+.hogar {
+    position: relative;
+    width: min(100%, 520px);
+    margin: 4px auto 0;
+}
+
+.hogar__casa {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35));
+}
+
+/* Los que ya encontraste se asoman frente a la casa */
+.hogar__vecinos {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: -4%;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+}
+
+.hogar__vecinos img {
+    width: 22%;
+    height: auto;
+    margin: 0 -2%;
+    animation: oniris-flota 4.6s ease-in-out infinite;
+    animation-delay: calc(var(--k) * -0.9s);
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+}
+
+.hogar__lista {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.hogar__oniris {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid rgba(184, 167, 232, 0.2);
+    border-radius: var(--radio);
+    background: rgba(9, 11, 21, 0.35);
+}
+
+.hogar__oniris img {
+    width: 56px;
+    height: 56px;
+}
+
+/* Sin encontrar: solo la silueta */
+.hogar__oniris:not(.es-encontrado) img {
+    filter: brightness(0) invert(0.75);
+    opacity: 0.35;
+}
+
+.hogar__datos {
+    display: grid;
+    gap: 2px;
+}
+
+.hogar__datos strong {
+    font-family: var(--fuente-subtitulos);
+}
+
+.hogar__oniris:not(.es-encontrado) strong {
+    color: var(--texto-suave);
+}
+
+.hogar__datos span {
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.82rem;
+    color: var(--texto-suave);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hogar__vecinos img { animation: none; }
+}
+
+
+/* ---------- TU CUENTA (js/cuenta.js) ---------- */
+
+.cuenta__datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin: 0;
+}
+
+.cuenta__datos div {
+    padding: 12px 14px;
+    border: 1px solid rgba(184, 167, 232, 0.2);
+    border-radius: var(--radio);
+    background: rgba(9, 11, 21, 0.35);
+}
+
+.cuenta__datos dt {
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+.cuenta__datos dd {
+    margin: 2px 0 0;
+    font-family: var(--fuente-subtitulos);
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.cuenta__form label {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--fuente-subtitulos);
+    font-weight: 600;
+}
+
+.cuenta__fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cuenta__fila input {
+    flex: 1 1 220px;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid rgba(184, 167, 232, 0.35);
+    border-radius: 12px;
+    background: rgba(9, 11, 21, 0.45);
+    color: var(--color-blanco);
+    font: inherit;
+}
+
+.cuenta__fila input:focus {
+    outline: 2px solid var(--color-brillo);
+    outline-offset: 1px;
+}
+
+.cuenta__mensaje {
+    min-height: 1.2em;
+    margin-top: 8px;
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.88rem;
+    color: var(--color-brillo);
+}
+
+.cuenta__peligro {
+    padding-top: 14px;
+    border-top: 1px solid rgba(184, 167, 232, 0.18);
+}
+
+.cuenta__confirmar {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid rgba(255, 120, 110, 0.45);
+    border-radius: var(--radio);
+    background: rgba(120, 20, 30, 0.2);
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.92rem;
+}
+
+.cuenta__confirmar[hidden] {
+    display: none;
+}
+
+.cuenta__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.boton-chico.cuenta__eliminar {
+    border-color: rgba(255, 120, 110, 0.6);
+    color: #ffb4a8;
+}
+
+.boton-chico.cuenta__eliminar:hover {
+    background: rgba(255, 120, 110, 0.15);
+}

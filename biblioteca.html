@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Biblioteca · Oniria</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#11162b">
+    <link rel="icon" type="image/svg+xml" href="assets/iconos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/iconos/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+
+    <!-- Fuentes con prioridad: se descargan desde el inicio (mejora la velocidad de carga) -->
+    <link rel="preload" href="assets/fuentes/unbounded.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/fuentes/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/navegacion.css">
+    <link rel="stylesheet" href="css/biblioteca.css">
+
+    <script src="js/sesion.js"></script>
+    <script>Sesion.exigir();</script>
+</head>
+
+<!-- =========================================================
+     BIBLIOTECA · Piso 1 · Archivo de sueños
+     Un estante infinito de cintas VHS. Todo lo que se ve (lomos,
+     portadas, pestañas) se dibuja desde js/biblioteca.js.
+     Para cambiar las cintas, edita la lista CINTAS de ese archivo.
+========================================================== -->
+
+<body class="interior biblioteca-pagina" data-pagina="biblioteca">
+
+    <div id="navegacion"></div>
+
+    <main class="biblio" id="biblio">
+
+        <h1 class="solo-lectores">Biblioteca · Archivo de sueños</h1>
+
+        <div class="biblio__rotulos">
+            <p class="lbl">Biblioteca · Piso 1</p>
+            <p class="lbl biblio__total">Catálogo · <span id="totalCintas"></span> piezas</p>
+        </div>
+
+        <!-- Pestañas de categoría (se crean desde js/biblioteca.js) -->
+        <nav class="categorias" id="categorias" aria-label="Categorías de cintas">
+            <span class="categorias__indicador" aria-hidden="true"></span>
+        </nav>
+
+        <!-- El estante 3D -->
+        <section class="estante" id="estante" aria-label="Estante de cintas">
+            <div class="escenario" id="escenario"></div>
+        </section>
+
+        <button class="reproducir" id="reproducir" type="button" aria-label="Abrir cinta">
+            <svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M0 0 L13 7 L0 14 Z" fill="currentColor"/></svg>
+        </button>
+
+        <!-- Leyenda: título de la cinta del centro -->
+        <div class="leyenda" aria-live="polite">
+            <div class="mascara leyenda__titulo" id="leyendaTitulo"></div>
+            <div class="mascara lbl leyenda__sub" id="leyendaSub"></div>
+            <div class="mascara leyenda__anio" id="leyendaAnio"></div>
+        </div>
+
+        <button class="flecha flecha--izq" id="flechaIzq" type="button" aria-label="Cinta anterior">
+            <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 1 L1 5 L5 9 M1 5 H17"/></svg>
+        </button>
+        <button class="flecha flecha--der" id="flechaDer" type="button" aria-label="Cinta siguiente">
+            <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13 1 L17 5 L13 9 M17 5 H1"/></svg>
+        </button>
+
+        <footer class="biblio__pie">
+            <p class="lbl" id="pieFrase"></p>
+            <p class="lbl" id="pieDerechos"></p>
+        </footer>
+
+    </main>
+
+
+    <!-- =====================================================
+         FICHA DE LA CINTA
+         Crece desde la portada al abrirla. El póster aparece
+         como manchas de tinta que se extienden.
+    ====================================================== -->
+    <div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="fichaTitulo" tabindex="-1">
+
+        <button class="boton-chico ficha__cerrar" type="button" id="fichaCerrar">← Volver al estante</button>
+        <img class="ficha__logo" src="assets/img/comun/oniria-logo-corto.svg" alt="" width="140" height="50">
+
+        <div class="ficha__texto">
+            <div class="mascara"><p class="lbl ficha__sub" id="fichaSub"></p></div>
+            <div class="mascara"><h2 class="ficha__titulo" id="fichaTitulo"></h2></div>
+            <div class="mascara"><p class="lbl ficha__meta" id="fichaMeta"></p></div>
+            <div class="mascara"><p class="ficha__sinopsis" id="fichaSinopsis"></p></div>
+            <!-- Capítulos o botón de desbloqueo (los dibuja js/biblioteca.js) -->
+            <div class="mascara mascara--acciones"><div class="ficha__acciones" id="fichaAcciones"></div></div>
+            <p class="ficha__mensaje" id="fichaMensaje" role="status"></p>
+        </div>
+
+        <div class="ficha__poster" aria-hidden="true">
+            <svg viewBox="0 0 474 900">
+                <defs>
+                    <!-- Tinta: círculos con bordes rasgados por ruido -->
+                    <filter id="filtroTinta" filterUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300">
+                        <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="ruido"/>
+                        <feDisplacementMap in="SourceGraphic" in2="ruido" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+                    </filter>
+                    <mask id="mascaraTinta" maskUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300">
+                        <g filter="url(#filtroTinta)" id="manchas">
+                            <circle cx="150" cy="330" r="0" fill="#fff" data-retraso="0"/>
+                            <circle cx="340" cy="600" r="0" fill="#fff" data-retraso="120"/>
+                            <circle cx="250" cy="120" r="0" fill="#fff" data-retraso="220"/>
+                            <circle cx="90"  cy="760" r="0" fill="#fff" data-retraso="300"/>
+                            <circle cx="400" cy="250" r="0" fill="#fff" data-retraso="360"/>
+                            <circle cx="260" cy="860" r="0" fill="#fff" data-retraso="420"/>
+                            <circle cx="230" cy="470" r="0" fill="#fff" data-retraso="180"/>
+                        </g>
+                    </mask>
+                    <clipPath id="recortePoster"><rect width="474" height="900" rx="4"/></clipPath>
+                </defs>
+                <g clip-path="url(#recortePoster)">
+                    <g mask="url(#mascaraTinta)" id="posterContenido"></g>
+                </g>
+            </svg>
+        </div>
+
+        <!-- RITUAL DEL BOSQUE: solo aparece en la ficha de "Dentro del bosque".
+             Se asoma abajo de la ficha; al bajar se encienden las velas.
+             Los oniris se encuentran tocándolos (js/oniris.js). -->
+        <section class="ritual" id="ritual" aria-labelledby="ritualTexto" hidden>
+            <p class="ritual__susurro" id="ritualTexto">Más adentro del bosque, alguien encendió unas velas<span aria-hidden="true"> ↓</span></p>
+            <div class="ritual__escena">
+                <div class="ritual__arbol" data-globo>
+                    <div class="ritual__copa">
+                        <img class="ritual__curiosa" src="assets/img/oniris/curiosa.webp" alt="" width="560" height="731" loading="lazy">
+                    </div>
+                    <img class="ritual__arbol-img" src="assets/img/oniris/arbol-nube.webp" alt="" width="560" height="731" loading="lazy">
+                    <button class="ritual__zona ritual__zona--curiosa" type="button" data-oniris-tocar="curiosa" aria-label="Algo se mueve en la copa del árbol de nube"></button>
+                </div>
+                <div class="ritual__circulo" data-globo>
+                    <span class="ritual__suelo" aria-hidden="true"></span>
+                    <img class="ritual__oniris" src="assets/img/oniris/del-bosque.webp" alt="" width="800" height="348" loading="lazy">
+                    <img class="ritual__velas" src="assets/img/oniris/velas.webp" alt="" width="800" height="348" loading="lazy">
+                    <span class="ritual__luz ritual__luz--1" aria-hidden="true"></span>
+                    <span class="ritual__luz ritual__luz--2" aria-hidden="true"></span>
+                    <button class="ritual__zona ritual__zona--bosque" type="button" data-oniris-tocar="del-bosque" aria-label="Una figura blanca entre las velas"></button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- =====================================================
+         LECTOR / VISOR: capítulos de cómic y novela, ilustraciones,
+         animación y experiencia (con vista previa si está bloqueada)
+    ====================================================== -->
+    <div class="lector" id="lector" role="dialog" aria-modal="true" aria-labelledby="lectorTitulo" tabindex="-1" hidden>
+        <div class="lector__barra">
+            <button class="boton-chico" type="button" id="lectorCerrar">← Volver a la ficha</button>
+            <p class="lbl lector__pieza" id="lectorPieza"></p>
+        </div>
+        <article class="lector__cuerpo">
+            <h2 class="lector__titulo" id="lectorTitulo"></h2>
+            <div id="lectorContenido"></div>
+            <div class="lector__pie" id="lectorPie"></div>
+        </article>
+    </div>
+
+
+    <!-- Cursor personalizado y textura de papel -->
+    <div class="cursor" id="cursor" aria-hidden="true">
+        <span class="cursor__aro"></span>
+        <span class="cursor__punto"></span>
+        <span class="cursor__texto">Abrir<br>cinta</span>
+    </div>
+    <div class="grano" aria-hidden="true"></div>
+
+    <script src="js/economia.js"></script>
+    <script src="js/navegacion.js"></script>
+    <script src="js/logros.js"></script>
+    <script src="js/oniris.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/biblioteca.js"></script>
+    <script src="js/vidrio.js"></script>
+    <script src="js/registrar-sw.js"></script>
+
+</body>
+
+</html>

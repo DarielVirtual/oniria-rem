@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sala de comunicaciones · Oniria</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#11162b">
+    <link rel="icon" type="image/svg+xml" href="assets/iconos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/iconos/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+
+    <!-- Fuentes con prioridad: se descargan desde el inicio (mejora la velocidad de carga) -->
+    <link rel="preload" href="assets/fuentes/unbounded.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/fuentes/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/navegacion.css">
+    <link rel="stylesheet" href="css/comunicaciones.css">
+
+    <script src="js/sesion.js"></script>
+    <script>Sesion.exigir();</script>
+</head>
+
+<!-- =========================================================
+     SALA DE COMUNICACIONES · Piso 5 · Contacto
+     Formulario para escribirle al estudio sobre un proyecto.
+     Efectos reducidos a propósito: lo importante es el formulario.
+========================================================== -->
+
+<body class="interior" data-pagina="comunicaciones">
+
+    <div id="navegacion"></div>
+
+    <main class="comunicaciones">
+
+        <section class="consola" data-aparecer aria-labelledby="tituloContacto">
+
+            <!-- Piezas de la radio (el cuerpo es el fondo de .consola, ver css/comunicaciones.css) -->
+            <img class="radio-pieza radio-pieza--antena" src="assets/img/comunicaciones/radio/antena.webp" alt="" width="58" height="62">
+            <img class="radio-pieza radio-pieza--perilla-chica" src="assets/img/comunicaciones/radio/perilla-chica.webp" alt="" width="152" height="46">
+            <img class="radio-pieza radio-pieza--perilla-grande" src="assets/img/comunicaciones/radio/perilla-grande.webp" alt="" width="210" height="62">
+            <img class="radio-pieza radio-pieza--bocina" src="assets/img/comunicaciones/radio/bocina.webp" alt="" width="200" height="198">
+            <img class="radio-pieza radio-pieza--botones" src="assets/img/comunicaciones/radio/botones.webp" alt="" width="466" height="80">
+            <img class="radio-pieza radio-pieza--pata" src="assets/img/comunicaciones/radio/pata.webp" alt="" width="90" height="50">
+            <img class="radio-pieza radio-pieza--pata-der" src="assets/img/comunicaciones/radio/pata-der.webp" alt="" width="90" height="54">
+
+            <p class="consola__senal"><span aria-hidden="true"></span> Línea abierta · Sala de comunicaciones</p>
+            <h1 id="tituloContacto">¿Tienes una historia<br> que pide existir?</h1>
+
+            <div class="consola__cuerpo">
+
+                <!-- Servicios del estudio (cambia textos o íconos aquí) -->
+                <aside class="servicios" aria-labelledby="tituloServicios">
+                    <h2 id="tituloServicios">Servicios</h2>
+                    <ul>
+                        <li><img src="assets/img/comunicaciones/icono_animacion.webp" alt="" width="34" height="34"> Animación</li>
+                        <li><img src="assets/img/comunicaciones/icono_diseno.webp" alt="" width="34" height="34"> Diseño audiovisual</li>
+                        <li><img src="assets/img/comunicaciones/icono_narrativa.webp" alt="" width="34" height="34"> Narrativa visual</li>
+                        <li><img src="assets/img/comunicaciones/icono_web.webp" alt="" width="34" height="34"> Experiencias web</li>
+                        <li><img src="assets/img/comunicaciones/icono_interactividad.webp" alt="" width="34" height="34"> Interactividad</li>
+                    </ul>
+                </aside>
+
+                <!-- Formulario de contacto -->
+                <form class="formulario" id="formContacto" novalidate>
+
+                    <div class="linea">
+                        <label for="contactoNombre">Nombre</label>
+                        <input type="text" id="contactoNombre" name="nombre" required autocomplete="name">
+                    </div>
+
+                    <div class="linea">
+                        <label for="contactoCorreo">Correo</label>
+                        <input type="email" id="contactoCorreo" name="correo" required autocomplete="email">
+                    </div>
+
+                    <fieldset class="linea dial">
+                        <legend>Sintoniza tu proyecto</legend>
+                        <div class="dial__opciones">
+                            <input type="radio" name="tipo" id="tipo0" value="Animación" required>
+                            <label for="tipo0"><span class="dial__freq">88.1</span>Animación</label>
+                            <input type="radio" name="tipo" id="tipo1" value="Diseño audiovisual">
+                            <label for="tipo1"><span class="dial__freq">91.5</span>Diseño audiovisual</label>
+                            <input type="radio" name="tipo" id="tipo2" value="Narrativa visual">
+                            <label for="tipo2"><span class="dial__freq">94.3</span>Narrativa visual</label>
+                            <input type="radio" name="tipo" id="tipo3" value="Experiencia web">
+                            <label for="tipo3"><span class="dial__freq">97.7</span>Experiencia web</label>
+                            <input type="radio" name="tipo" id="tipo4" value="Interactividad">
+                            <label for="tipo4"><span class="dial__freq">101.9</span>Interactividad</label>
+                            <input type="radio" name="tipo" id="tipo5" value="Otro / aún no lo sé">
+                            <label for="tipo5"><span class="dial__freq">104.5</span>Otro / aún no lo sé</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="linea">
+                        <label for="contactoIdea">Cuéntanos tu idea…</label>
+                        <textarea id="contactoIdea" name="idea" rows="3" required></textarea>
+                    </div>
+
+                    <!-- Medidor de señal: se llena mientras completas el mensaje -->
+                    <div class="senal" aria-hidden="true">
+                        <span class="senal__barras"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                        <span class="senal__texto" id="senalTexto">Sin señal</span>
+                    </div>
+
+                    <p class="formulario__error" id="errorContacto" role="alert"></p>
+
+                    <button class="boton boton--dorado transmitir" type="submit" id="botonTransmitir">
+                        <span class="transmitir__antena" aria-hidden="true">📡</span> Transmitir
+                    </button>
+                    <p class="formulario__directo" id="contactoDirecto" hidden></p>
+                </form>
+
+                <!-- Mensaje que aparece después de enviar -->
+                <div class="enviado" id="mensajeEnviado" hidden tabindex="-1">
+                    <p class="antetitulo">Transmisión recibida</p>
+                    <h2 id="tituloEnviado">Tu historia ya va en camino</h2>
+                    <p>Gracias, <span id="nombreEnviado"></span>. <span id="textoEnviado">Te responderemos al correo que nos dejaste.</span></p>
+                    <p class="aviso" id="avisoEnviado">Prototipo académico: el mensaje no se envía a ningún servidor.</p>
+                    <button class="boton-chico" type="button" id="otroMensaje">Enviar otro mensaje</button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <div id="pie"></div>
+
+    <script src="js/economia.js"></script>
+    <script src="js/navegacion.js"></script>
+    <script src="js/logros.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/aparecer.js"></script>
+    <script src="js/contacto.js"></script>
+    <script src="js/vidrio.js"></script>
+    <script src="js/registrar-sw.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Fábrica de sueños · Oniria</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#11162b">
+    <link rel="icon" type="image/svg+xml" href="assets/iconos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/iconos/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+
+    <!-- Fuentes con prioridad: se descargan desde el inicio (mejora la velocidad de carga) -->
+    <link rel="preload" href="assets/fuentes/unbounded.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/fuentes/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/navegacion.css">
+    <link rel="stylesheet" href="css/fabrica.css">
+
+    <script src="js/sesion.js"></script>
+    <script>Sesion.exigir();</script>
+</head>
+
+<!-- =========================================================
+     FÁBRICA DE SUEÑOS · Piso 4 · Acerca de nosotros
+========================================================== -->
+
+<body class="interior" data-pagina="fabrica">
+
+    <div id="navegacion"></div>
+
+    <main>
+
+        <!-- =====================================================
+             INTRODUCCIÓN + PROCESO ANIMADO
+             La idea (nube) entra a la fábrica y salen productos.
+        ====================================================== -->
+        <section class="fabrica-intro contenedor">
+
+            <div class="fabrica-intro__texto" data-aparecer>
+                <p class="antetitulo">La Fábrica · Sobre nosotros</p>
+                <h1>Aquí fabricamos lo imposible…</h1>
+                <p class="fabrica-intro__lema">
+                    Aquí convertimos ideas en historias, historias en imágenes y, ocasionalmente,
+                    imágenes en problemas que requieren una cantidad poco razonable de café.
+                </p>
+                <div class="fabricar">
+                    <button class="boton-portada" type="button" id="botonFabricar">
+                        <span>Fabricar algo</span>
+                        <span class="boton-portada__flecha" aria-hidden="true">✦</span>
+                    </button>
+                    <p class="fabricar__lote" id="loteFabricado" role="status"></p>
+                </div>
+            </div>
+
+            <div class="proceso" data-aparecer>
+                <img class="proceso__nube" src="assets/img/fabrica/proceso_nube.webp" alt="">
+
+                <svg class="proceso__flecha proceso__flecha--1" viewBox="0 0 120 70" aria-hidden="true">
+                    <path d="M6 52 C 30 8, 78 4, 108 30" />
+                    <path d="M92 18 L 110 31 L 90 40" />
+                </svg>
+
+                <div class="proceso__fabrica" aria-hidden="true">
+                    <img src="assets/img/fabrica/proceso_factory.webp" alt="">
+                    <span class="humo humo--1"></span>
+                    <span class="humo humo--2"></span>
+                    <span class="humo humo--3"></span>
+                </div>
+
+                <svg class="proceso__flecha proceso__flecha--2" viewBox="0 0 120 70" aria-hidden="true">
+                    <path d="M6 40 C 34 2, 80 0, 110 28" />
+                    <path d="M94 15 L 112 29 L 92 37" />
+                </svg>
+
+                <img class="proceso__producto proceso__producto--1" src="assets/img/fabrica/proceso_matraz.webp" alt="">
+                <img class="proceso__producto proceso__producto--2" src="assets/img/fabrica/proceso_vhs.webp" alt="">
+                <img class="proceso__producto proceso__producto--3" src="assets/img/fabrica/proceso_libro.webp" alt="">
+
+                <!-- Oniris escondido detrás del humo (js/oniris.js) -->
+                <div class="escondite escondite--fabrica" data-oniris="obrero"></div>
+            </div>
+
+            <!-- Texto para lectores de pantalla (la animación es decorativa) -->
+            <p class="solo-lectores">Ilustración: una nube entra a la fábrica y salen un matraz, un videocasete y un libro.</p>
+        </section>
+
+
+        <!-- =====================================================
+             RECORRIDO: LÍNEA DE PRODUCCIÓN
+             Al bajar, la idea avanza por la banda y cambia de forma.
+             Los textos de cada estación están aquí; el movimiento, en js/fabrica.js.
+        ====================================================== -->
+        <section class="linea" id="linea" aria-labelledby="tituloLinea">
+            <div class="linea__escenario">
+                <div class="linea__texto">
+                    <p class="antetitulo">Recorrido · Línea de producción</p>
+                    <h2 id="tituloLinea">Así se fabrica un sueño</h2>
+                    <ol class="linea__pasos">
+                        <li class="linea__paso es-actual">
+                            <span class="linea__num">01</span>
+                            <h3>Llega una idea</h3>
+                            <p>Todo empieza como una nube: una imagen suelta, un «¿y si…?», algo que no nos deja dormir.</p>
+                        </li>
+                        <li class="linea__paso">
+                            <span class="linea__num">02</span>
+                            <h3>Se vuelve historia</h3>
+                            <p>La escribimos hasta que tenga personajes, un mundo y un final que dé escalofríos (o ternura).</p>
+                        </li>
+                        <li class="linea__paso">
+                            <span class="linea__num">03</span>
+                            <h3>Toma forma</h3>
+                            <p>Ilustración y animación: la historia se dibuja, se mueve y se graba en cinta.</p>
+                        </li>
+                        <li class="linea__paso">
+                            <span class="linea__num">04</span>
+                            <h3>Se vuelve experiencia</h3>
+                            <p>Le agregamos interacción: algo que no solo se ve, se explora. Eso es lo que guardamos en el edificio.</p>
+                        </li>
+                    </ol>
+                    <a class="linea__fin" href="biblioteca.html">Ver lo que ya salió de la fábrica <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="linea__maquina" aria-hidden="true">
+                    <div class="linea__fabrica">
+                        <img src="assets/img/fabrica/proceso_factory.webp" alt="">
+                        <span class="humo humo--1"></span>
+                        <span class="humo humo--2"></span>
+                        <span class="humo humo--3"></span>
+                    </div>
+                    <div class="linea__banda"><span></span></div>
+                    <div class="linea__productos">
+                        <img class="linea__producto es-actual" src="assets/img/fabrica/proceso_nube.webp" alt="">
+                        <img class="linea__producto" src="assets/img/fabrica/proceso_libro.webp" alt="">
+                        <img class="linea__producto" src="assets/img/fabrica/proceso_vhs.webp" alt="">
+                        <img class="linea__producto" src="assets/img/fabrica/proceso_matraz.webp" alt="">
+                    </div>
+                    <div class="linea__medidor"><span id="lineaMedidor"></span></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             QUIÉNES SOMOS
+        ====================================================== -->
+        <section class="fabrica-estudio contenedor">
+
+            <figure class="recorte" data-aparecer>
+                <img src="assets/img/fabrica/fabrica_nubes_banner.webp" alt="La fábrica de nubes: engranes, tuberías y un gran matraz que se llena de nubes moradas" loading="lazy" width="1200" height="675">
+            </figure>
+
+            <div class="fabrica-estudio__texto" data-aparecer>
+                <h2>El estudio</h2>
+                <p>
+                    Oniria es un estudio creativo dedicado a la producción de experiencias visuales,
+                    narrativas e interactivas. Trabajamos entre ilustración, animación, narrativa,
+                    diseño y tecnología para construir mundos que no siempre parecen tener intención
+                    de quedarse dentro de la pantalla.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             MISIÓN Y VISIÓN
+        ====================================================== -->
+        <section class="fabrica-mision">
+            <div class="fabrica-mision__tarjetas contenedor">
+
+                <article class="vidrio" data-aparecer>
+                    <h2>Misión</h2>
+                    <p>
+                        Crear experiencias visuales, narrativas e interactivas que conecten distintas
+                        disciplinas y permitan a creadores, marcas y audiencias contar, descubrir y
+                        experimentar historias de formas memorables.
+                    </p>
+                </article>
+
+                <article class="vidrio" data-aparecer>
+                    <h2>Visión</h2>
+                    <p>
+                        Construir un estudio donde ilustración, animación, tecnología y narrativa puedan
+                        convivir bajo un mismo universo creativo, desarrollando tanto proyectos propios
+                        como experiencias para quienes decidan confiar sus ideas a La Fábrica.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <div id="pie"></div>
+
+    <script src="js/economia.js"></script>
+    <script src="js/navegacion.js"></script>
+    <script src="js/logros.js"></script>
+    <script src="js/oniris.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/aparecer.js"></script>
+    <script src="js/fabrica.js"></script>
+    <script src="js/vidrio.js"></script>
+    <script src="js/registrar-sw.js"></script>
+
+</body>
+
+</html>

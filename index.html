@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Oniria REM Corporation</title>
+    <meta name="description" content="Oniria REM Corporation: un estudio de entretenimiento donde se fabrican los sueños.">
+
+    <!-- PWA: nombre, colores e íconos de la app instalable -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#11162b">
+    <link rel="icon" type="image/svg+xml" href="assets/iconos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/iconos/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+
+    <!-- Estilos: primero los compartidos, luego los de esta página -->
+    <!-- Fuentes con prioridad: se descargan desde el inicio (mejora la velocidad de carga) -->
+    <link rel="preload" href="assets/fuentes/unbounded.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/fuentes/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <!-- Los términos solo se ven al registrarse: su estilo carga sin detener el primer dibujo de la página -->
+    <link rel="stylesheet" href="css/terminos.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/terminos.css"></noscript>
+
+    <!-- Oculta lo que entra con animación hasta que la escena carga -->
+    <script>
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('preparando');
+    </script>
+</head>
+
+<body class="landing">
+
+    <!-- =====================================================
+         ESCENA PARALLAX · EXTERIOR DEL EDIFICIO ONIRIA
+         -----------------------------------------------------
+         Las capas van de la más LEJANA (arriba) a la más CERCANA (abajo).
+         Cada capa es un recorte (assets/img/exterior/recortes) de una
+         ilustración de 1920 × 1080 y solo ocupa la zona donde hay dibujo.
+         Para cambiar el arte, usa la imagen completa de 1920 × 1080
+         (src="assets/img/exterior/...") y borra --rx, --ry, --rw y --rh
+         de esa línea: así funciona igual, solo gasta más memoria.
+
+         data-profundidad = cuánto se mueve con el mouse (0 nada · 1 mucho)
+         --pos-movil      = qué parte de la imagen se ve en celular vertical
+                            (0 = lado izquierdo · 0.5 = centro · 1 = lado derecho)
+         --rx --ry --rw --rh = dónde va el recorte dentro de los 1920 × 1080
+                            (fracciones de 0 a 1; ver css/landing.css)
+         class "deriva", "flota", "nubes" = movimiento ambiental (ver landing.css)
+    ====================================================== -->
+
+    <div class="escena" aria-hidden="true">
+
+        <img class="capa" src="assets/img/exterior/capa-12-cielo.webp" fetchpriority="high"    data-profundidad="0.03" style="--pos-movil: 0.5" alt="">
+        <img class="capa capa--luna" src="assets/img/exterior/recortes/capa-11-luna.webp" fetchpriority="high" data-profundidad="0.08" style="--pos-movil: 0.08; --rx: 0.06250; --ry: 0.08611; --rw: 0.30833; --rh: 0.52870" alt="">
+        <img class="capa flota" src="assets/img/exterior/recortes/capa-10-ovni.webp"  data-profundidad="0.12" style="--pos-movil: 0.64; --rx: 0.60885; --ry: 0.08796; --rw: 0.09375; --rh: 0.16852" alt="">
+        <img class="capa nubes" src="assets/img/exterior/recortes/capa-09-nubes.webp" fetchpriority="low" data-profundidad="0.18" style="--pos-movil: 0.6; --rx: 0.01615; --ry: 0.05370; --rw: 0.98385; --rh: 0.37500" alt="">
+        <img class="capa deriva" src="assets/img/exterior/recortes/capa-08-niebla.webp" fetchpriority="low" data-profundidad="0.22" style="--pos-movil: 0.5; --rx: 0; --ry: 0.24259; --rw: 1; --rh: 0.20833" alt="">
+        <img class="capa" src="assets/img/exterior/recortes/capa-07-ciudad.webp" fetchpriority="high"   data-profundidad="0.25" style="--pos-movil: 0.4; --rx: 0; --ry: 0.11019; --rw: 0.58906; --rh: 0.62963" alt="">
+        <img class="capa deriva deriva--lenta" src="assets/img/exterior/recortes/capa-06-niebla.webp" fetchpriority="low" data-profundidad="0.27" style="--pos-movil: 0.5; --rx: 0; --ry: 0.36667; --rw: 1; --rh: 0.26667" alt="">
+        <img class="capa" src="assets/img/exterior/recortes/capa-05-ciudad.webp"   data-profundidad="0.30" style="--pos-movil: 0.35; --rx: 0.02865; --ry: 0.29815; --rw: 0.56042; --rh: 0.44167" alt="">
+        <img class="capa deriva" src="assets/img/exterior/recortes/capa-04-niebla.webp" fetchpriority="low" data-profundidad="0.33" style="--pos-movil: 0.5; --rx: 0; --ry: 0.48519; --rw: 1; --rh: 0.24630" alt="">
+        <img class="capa" src="assets/img/exterior/recortes/capa-03-ciudad.webp"   data-profundidad="0.38" style="--pos-movil: 0.3; --rx: 0; --ry: 0.36944; --rw: 0.72083; --rh: 0.47685" alt="">
+        <img class="capa" src="assets/img/exterior/recortes/capa-fabrica.webp" data-profundidad="0.42" style="--pos-movil: 0.78; --rx: 0.56042; --ry: 0.23148; --rw: 0.43958; --rh: 0.54537" alt="">
+        <img class="capa humo" src="assets/img/exterior/recortes/capa-humo.webp" fetchpriority="low" data-profundidad="0.44" style="--pos-movil: 0.78; --rx: 0.86198; --ry: 0.00093; --rw: 0.13802; --rh: 0.27037" alt="">
+        <img class="capa capa--edificio flota-suave" id="capaEdificio" src="assets/img/exterior/recortes/capa-02-edificio.webp" fetchpriority="high" data-profundidad="0.50" style="--pos-movil: 0.78; --rx: 0.32604; --ry: 0.03611; --rw: 0.67396; --rh: 0.96389" alt="">
+        <img class="capa nubes nubes--cerca" src="assets/img/exterior/recortes/capa-nubes-frente.webp" fetchpriority="low" data-profundidad="0.60" style="--pos-movil: 0.78; --rx: 0.31875; --ry: 0.59352; --rw: 0.66406; --rh: 0.31389" alt="">
+        <img class="capa deriva deriva--lenta" src="assets/img/exterior/recortes/capa-01-niebla.webp" fetchpriority="low" data-profundidad="0.70" style="--pos-movil: 0.5; --rx: 0; --ry: 0.74537; --rw: 1; --rh: 0.25185" alt="">
+
+    </div>
+
+
+    <!-- Polvo de sueños: partículas que se apartan del puntero (js/polvo.js) -->
+    <canvas class="polvo" id="polvo" aria-hidden="true"></canvas>
+    <div class="velo-escena" aria-hidden="true"></div>
+
+
+    <!-- =====================================================
+         BARRA SUPERIOR: logo, secciones y acceso
+    ====================================================== -->
+
+    <header class="portada-barra">
+        <a class="portada-logo" href="#inicio" aria-label="Oniria REM Corporation · inicio" data-entrada="barra">
+            <picture>
+                <source media="(min-width: 900px)" srcset="assets/img/comun/oniria-logo.svg" width="200" height="80">
+                <img src="assets/img/comun/oniria-logo-corto.svg" alt="" width="200" height="72">
+            </picture>
+        </a>
+        <nav class="portada-nav" aria-label="Secciones" data-entrada="barra">
+            <a href="#pisos">Pisos</a>
+            <button type="button" data-abrir-avance>Avance</button>
+            <a href="#nosotros">Nosotros</a>
+        </nav>
+        <button class="portada-acceso" type="button" id="botonAcceso" data-abrir-acceso data-entrada="barra">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span id="textoAcceso">Iniciar sesión</span>
+        </button>
+    </header>
+
+
+    <main>
+
+        <!-- =====================================================
+             PORTADA (cambia aquí los textos)
+        ====================================================== -->
+        <section class="portada" id="inicio" aria-labelledby="tituloPortada">
+            <div class="portada__copia">
+                <p class="portada__kicker" data-entrada="desenfoque">Oniria REM Corporation</p>
+                <h1 class="portada__titulo" id="tituloPortada">
+                    <span class="linea" data-entrada="linea">Donde se</span>
+                    <span class="linea" data-entrada="linea">fabrican los</span>
+                    <span class="linea linea--oro" data-entrada="linea">sueños</span>
+                </h1>
+                <p class="portada__texto" data-entrada="sube">
+                    Cruza las puertas del edificio y explora un universo de historias, arte y experiencias.
+                </p>
+                <div class="portada__acciones" data-entrada="sube">
+                    <button class="boton-portada" type="button" data-abrir-acceso id="botonEntrar">
+                        <span id="textoEntrar">Entrar a Oniria</span>
+                        <span class="boton-portada__flecha" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+                        </span>
+                    </button>
+                    <button class="boton-cristal" type="button" data-abrir-avance>
+                        <span class="boton-cristal__play" aria-hidden="true">
+                            <svg width="12" height="13" viewBox="0 0 13 14"><path d="M1.5 1.2 Q1.5 0 2.6 0.6 L12 6.2 Q13 6.9 12 7.6 L2.6 13.3 Q1.5 14 1.5 12.8 Z" fill="currentColor"/></svg>
+                        </span>
+                        Ver el avance
+                    </button>
+                </div>
+            </div>
+
+            <div class="portada__esquina" data-entrada="sube">
+                <a class="portada__bajar" href="#pisos">Desliza para explorar</a>
+                <i aria-hidden="true"></i>
+                <button class="sonido" type="button" id="botonSonido" aria-pressed="false" aria-label="Sonido ambiente">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/>
+                        <path class="sonido__ondas" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>
+                        <path class="sonido__x" d="m16 10 4 4m0-4-4 4"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             PISOS DEL EDIFICIO (cada tarjeta lleva a su sala)
+        ====================================================== -->
+        <section class="pisos" id="pisos" aria-labelledby="tituloPisos">
+            <div class="pisos__cabeza">
+                <h2 id="tituloPisos">Pisos del edificio</h2>
+                <a class="pisos__todos" href="recepcion.html" data-destino>Ir a la recepción <span aria-hidden="true">›</span></a>
+            </div>
+            <div class="pisos__fila">
+                <a class="piso-tarjeta" href="biblioteca.html" data-destino>
+                    <img src="assets/img/recepcion/biblioteca.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+                    <span class="piso-tarjeta__info">
+                        <small>Piso 1 · Archivo</small>
+                        <strong>Biblioteca</strong>
+                        <span>Cómics, novelas, animación e ilustraciones. El primer capítulo es gratis.</span>
+                    </span>
+                    <span class="piso-tarjeta__ir" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </a>
+                <a class="piso-tarjeta" href="proyecciones.html" data-destino>
+                    <img src="assets/img/recepcion/proyecciones.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+                    <span class="piso-tarjeta__info">
+                        <small>Piso 2 · Canales</small>
+                        <strong>Proyecciones</strong>
+                        <span>Los canales de la casa, cada uno con su propio estilo.</span>
+                    </span>
+                    <span class="piso-tarjeta__ir" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </a>
+                <a class="piso-tarjeta" href="laboratorio.html" data-destino>
+                    <img src="assets/img/recepcion/laboratorio.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+                    <span class="piso-tarjeta__info">
+                        <small>Piso 3 · Ruleta y trivia</small>
+                        <strong>Laboratorio</strong>
+                        <span>Ruleta, trivia y el videojuego Cazasueños para ganar tokens.</span>
+                    </span>
+                    <span class="piso-tarjeta__ir" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </a>
+                <a class="piso-tarjeta" href="fabrica.html" data-destino>
+                    <img src="assets/img/recepcion/fabrica.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+                    <span class="piso-tarjeta__info">
+                        <small>Piso 4 · Nosotros</small>
+                        <strong>Fábrica de sueños</strong>
+                        <span>Quiénes somos y cómo convertimos ideas en historias.</span>
+                    </span>
+                    <span class="piso-tarjeta__ir" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </a>
+                <a class="piso-tarjeta" href="comunicaciones.html" data-destino>
+                    <img src="assets/img/recepcion/comunicaciones.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+                    <span class="piso-tarjeta__info">
+                        <small>Piso 5 · Contacto</small>
+                        <strong>Comunicaciones</strong>
+                        <span>Cuéntanos tu idea o tu proyecto.</span>
+                    </span>
+                    <span class="piso-tarjeta__ir" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </a>
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             NOSOTROS
+        ====================================================== -->
+        <section class="nosotros" id="nosotros" aria-labelledby="tituloNosotros">
+            <p class="portada__kicker">El estudio</p>
+            <h2 id="tituloNosotros">Aquí fabricamos lo imposible…</h2>
+            <p>
+                Oniria es un estudio creativo dedicado a la producción de experiencias visuales,
+                narrativas e interactivas. Trabajamos entre ilustración, animación, narrativa,
+                diseño y tecnología para construir mundos que no siempre parecen tener intención
+                de quedarse dentro de la pantalla.
+            </p>
+            <a class="nosotros__correo" href="mailto:oniriautm@gmail.com">oniriautm@gmail.com</a>
+        </section>
+
+        <footer class="portada-pie">
+            <p>Toda gran historia comienza con una puerta</p>
+            <p>© Oniria REM Corporation. Todos los derechos reservados.</p>
+            <p><a href="terminos.html">Términos y condiciones</a></p>
+        </footer>
+
+    </main>
+
+
+    <!-- =====================================================
+         VENTANA DE ACCESO: INICIAR SESIÓN / REGISTRARSE
+    ====================================================== -->
+
+    <div class="ventana" id="ventanaAcceso" role="dialog" aria-modal="true" aria-labelledby="tituloAcceso">
+        <div class="ventana__panel">
+
+            <button class="ventana__cerrar" type="button" data-cerrar-acceso aria-label="Cerrar">&times;</button>
+
+            <h2 class="ventana__titulo" id="tituloAcceso">Recepción de visitantes</h2>
+            <p class="ventana__texto">Identifícate para entrar al edificio.</p>
+
+            <div class="pestanas" role="tablist">
+                <button class="pestana" type="button" role="tab" id="pestanaEntrar"
+                        aria-selected="true" aria-controls="formEntrar">Iniciar sesión</button>
+                <button class="pestana" type="button" role="tab" id="pestanaRegistro"
+                        aria-selected="false" aria-controls="formRegistro">Registrarse</button>
+            </div>
+
+            <!-- Formulario: iniciar sesión -->
+            <form id="formEntrar" role="tabpanel" aria-labelledby="pestanaEntrar">
+                <div class="campo">
+                    <label for="entrarCorreo">Correo electrónico</label>
+                    <input type="email" id="entrarCorreo" required autocomplete="email" placeholder="tu@correo.com">
+                </div>
+                <div class="campo">
+                    <label for="entrarClave">Contraseña</label>
+                    <input type="password" id="entrarClave" required autocomplete="current-password" placeholder="••••••••">
+                </div>
+                <p class="acceso__error" id="errorEntrar" role="alert"></p>
+                <button class="boton boton--ancho" type="submit">Entrar</button>
+            </form>
+
+            <!-- Formulario: registrarse -->
+            <form id="formRegistro" role="tabpanel" aria-labelledby="pestanaRegistro" hidden>
+                <div class="campo">
+                    <label for="registroNombre">¿Cómo te llamamos?</label>
+                    <input type="text" id="registroNombre" required autocomplete="nickname" maxlength="30" placeholder="Tu nombre o apodo">
+                </div>
+                <div class="campo">
+                    <label for="registroCorreo">Correo electrónico</label>
+                    <input type="email" id="registroCorreo" required autocomplete="email" placeholder="tu@correo.com">
+                </div>
+                <div class="campo">
+                    <label for="registroClave">Contraseña</label>
+                    <input type="password" id="registroClave" required minlength="4" autocomplete="new-password" placeholder="Mínimo 4 caracteres">
+                </div>
+                <!-- Antes de registrarse hay que aceptar los términos (texto en js/terminos.js) -->
+                <div class="acepto">
+                    <input type="checkbox" id="registroTerminos" required>
+                    <label for="registroTerminos">He leído y acepto los
+                        <button class="acepto__enlace" type="button" data-abrir-terminos>Términos y condiciones</button>
+                        y el aviso de privacidad de Oniria.</label>
+                </div>
+                <p class="acceso__error" id="errorRegistro" role="alert"></p>
+                <button class="boton boton--ancho" type="submit">Crear cuenta y entrar</button>
+            </form>
+
+            <p class="aviso">
+                Prototipo académico: la cuenta se guarda solo en este navegador (base de datos IndexedDB).
+                La contraseña no se guarda ni se envía. No uses tu contraseña real.
+            </p>
+
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         TÉRMINOS Y CONDICIONES (se abren desde el registro)
+    ====================================================== -->
+    <div class="ventana" id="ventanaTerminos" role="dialog" aria-modal="true" aria-labelledby="tituloTerminos">
+        <div class="ventana__panel terminos-ventana">
+            <button class="ventana__cerrar" type="button" data-cerrar-terminos aria-label="Cerrar">&times;</button>
+            <h2 class="ventana__titulo" id="tituloTerminos">Términos y condiciones
+                <span class="terminos-ventana__meta" id="fechaTerminos"></span></h2>
+            <div class="terminos-ventana__texto" id="textoTerminos" tabindex="0"></div>
+            <div class="terminos-ventana__botones">
+                <a href="terminos.html" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
+                <button class="boton" type="button" id="aceptarTerminos">Leí y acepto</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         AVANCE EN VIDEO
+    ====================================================== -->
+    <div class="ventana avance" id="ventanaAvance" role="dialog" aria-modal="true" aria-labelledby="tituloAvance">
+        <div class="ventana__panel avance__panel">
+            <button class="ventana__cerrar" type="button" data-cerrar-avance aria-label="Cerrar">&times;</button>
+            <h2 class="ventana__titulo" id="tituloAvance">Un vistazo a la recepción</h2>
+            <div class="avance__marco"></div>
+        </div>
+    </div>
+
+
+    <!-- Pantalla de carga: un punto dorado que late -->
+    <div class="cargador" id="cargador" aria-hidden="true"><span></span></div>
+
+    <!-- Cortina oscura para la transición de "entrar al edificio" -->
+    <div class="cortina" aria-hidden="true"></div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT (en este orden)
+    ====================================================== -->
+    <script src="js/bd.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/parallax.js"></script>
+    <script src="js/polvo.js"></script>
+    <script src="js/ambiente.js"></script>
+    <script src="js/terminos.js"></script>
+    <script src="js/landing.js"></script>
+    <script src="js/vidrio.js"></script>
+    <script src="js/registrar-sw.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,391 @@
+/* =========================================================
+   ONIRIA · BASE
+   Paleta, tipografías y estilos que comparten TODAS las páginas.
+   Para cambiar un color en todo el sitio, cámbialo aquí una sola vez.
+   ========================================================= */
+
+
+/* ---------- TIPOGRAFÍAS (guardadas en assets/fuentes) ---------- */
+
+@font-face {
+    font-family: "Unbounded";
+    src: url("../assets/fuentes/unbounded.woff") format("woff");
+    font-weight: 200 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("../assets/fuentes/space-grotesk.woff") format("woff");
+    font-weight: 300 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Syne";
+    src: url("../assets/fuentes/syne.woff") format("woff");
+    font-weight: 400 800;
+    font-display: swap;
+}
+
+
+/* Literata: solo para leer libros (modo lectura). No se descarga hasta que se usa. */
+@font-face {
+    font-family: "Literata";
+    src: url("../assets/fuentes/literata-regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Literata";
+    src: url("../assets/fuentes/literata-italic.woff") format("woff");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Literata";
+    src: url("../assets/fuentes/literata-semibolditalic.woff") format("woff");
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+
+/* ---------- PALETA DE ONIRIA ---------- */
+
+:root {
+    /* Colores de marca */
+    --color-principal:      #11162b;  /* fondos principales */
+    --color-institucional:  #302a59;  /* paneles, tarjetas */
+    --color-texto-oscuro:   #090b15;  /* texto sobre fondos claros */
+    --color-blanco:         #ffffff;  /* texto sobre fondos oscuros */
+    --color-interactivo:    #7564b8;  /* botones (siempre con texto blanco) */
+    --color-activo:         #b8a7e8;  /* enlaces, estados activos, highlights */
+    --color-recompensa:     #e5b84b;  /* diversión y recompensas */
+    --color-brillo:         #f4d77b;  /* brillos y hover */
+
+    /* Versiones transparentes (para paneles tipo vidrio) */
+    --vidrio:        rgba(17, 22, 43, 0.72);
+    --vidrio-borde:  rgba(184, 167, 232, 0.25);
+    --texto-suave:   rgba(255, 255, 255, 0.72);
+
+    /* Tipografías */
+    --fuente-titulos:    "Unbounded", system-ui, sans-serif;     /* títulos y encabezados */
+    --fuente-subtitulos: "Space Grotesk", system-ui, sans-serif; /* subtítulos, botones, etiquetas */
+    --fuente-texto:      "Syne", system-ui, sans-serif;          /* cuerpo de texto */
+
+    /* Medidas reutilizables */
+    --radio:       14px;
+    --radio-chico: 9px;
+    --sombra-brillo: 0 0 28px rgba(117, 100, 184, 0.45);
+}
+
+
+/* ---------- VIDRIO LÍQUIDO ----------
+   Material para tarjetas y paneles que están sobre una imagen.
+   Toma el color de lo que hay detrás, se lee como una losa gruesa en
+   el borde (la "lente", solo en Chrome/Edge) y se adapta al fondo
+   desde js/vidrio.js.
+
+   Cada superficie usa solo cuatro declaraciones:
+       background: var(--vl-fondo);
+       backdrop-filter: var(--vl-filtro) var(--vl-lente,);
+       box-shadow: var(--vl-borde);
+       color: var(--vl-tinta);
+   y se anota en la lista de abajo ("superficies de vidrio").
+
+   Oniria solo tiene tema oscuro, así que el texto sobre el vidrio
+   siempre es claro y el tinte es el azul noche de la marca. */
+
+@property --vl-alfa    { syntax: "<number>"; inherits: false; initial-value: 0.38; } /* opacidad del tinte (la ajusta js/vidrio.js) */
+@property --vl-sat     { syntax: "<number>"; inherits: false; initial-value: 1.6; }  /* saturación del fondo */
+@property --vl-aclarar { syntax: "<number>"; inherits: false; initial-value: 0; }    /* hover: aclara el tinte */
+@property --vl-ajuste  { syntax: "<number>"; inherits: true;  initial-value: 1; }    /* ajuste de la persona (0 a 1.5) */
+
+:root {
+    --vl-ajuste: 1;
+    transition: --vl-ajuste 0.4s ease;
+
+    /* Tinte: el azul noche de la paleta (--color-principal) */
+    --vl-tinte-r: 17;
+    --vl-tinte-g: 22;
+    --vl-tinte-b: 43;
+    --vl-alfa-delgado: 0.16;   /* fondo tranquilo */
+    --vl-alfa-denso: 0.38;     /* fondo ocupado o brillante */
+    --vl-brillo: 0.8;          /* atenúa lo de atrás como si se multiplicara con negro */
+
+    /* Tinta: todo lo que se escribe sobre el vidrio */
+    --vl-tinta: rgb(255 255 255 / 0.94);
+    --vl-tinta-2: rgb(235 235 245 / 0.64);
+    --vl-mezcla: plus-lighter;
+
+    /* Borde: brillo fino arriba e izquierda, contorno y sombra oscuros */
+    --vl-borde:
+        inset 1.5px 1.5px 1px -1px rgb(255 255 255 / 0.32),
+        inset -1.5px -1.5px 1px -1px rgb(255 255 255 / 0.18),
+        inset 0 0 0 0.5px rgb(255 255 255 / 0.1),
+        inset 0 -10px 18px -14px rgb(0 0 0 / 0.35),
+        0 0 0 0.5px rgb(0 0 0 / 0.35),
+        0 10px 30px rgb(0 0 0 / 0.32);
+
+    /* Luz interior: realce desde la esquina superior izquierda */
+    --vl-luz:
+        radial-gradient(120% 100% at 0% 0%, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0) 55%),
+        linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 16%);
+}
+
+/* Superficies de vidrio (para agregar una, súmala a esta lista) */
+:where(
+    .portada-nav, .portada-acceso, .boton-cristal,
+    .destacado__panel,
+    .destacado__mensaje,
+    .fabrica-mision .vidrio,
+    .lab-panel,
+    .reproducir
+) {
+    --vl-fondo:
+        var(--vl-luz),
+        rgb(calc(var(--vl-tinte-r) + (255 - var(--vl-tinte-r)) * var(--vl-aclarar))
+            calc(var(--vl-tinte-g) + (255 - var(--vl-tinte-g)) * var(--vl-aclarar))
+            calc(var(--vl-tinte-b) + (255 - var(--vl-tinte-b)) * var(--vl-aclarar))
+            / calc(var(--vl-alfa) * var(--vl-ajuste)));
+    --vl-filtro:
+        blur(2px)
+        saturate(calc(1 + (var(--vl-sat) - 1) * min(var(--vl-ajuste), 1)))
+        brightness(calc(1 - (1 - var(--vl-brillo)) * min(var(--vl-ajuste), 1)));
+}
+
+/* Lo que se escribe sobre el vidrio se suma a la luz en lugar de taparla */
+:where(.destacado__panel, .destacado__mensaje, .fabrica-mision .vidrio, .lab-panel) :where(p, h1, h2, h3, li, label) {
+    mix-blend-mode: var(--vl-mezcla);
+}
+
+/* Quien pide menos transparencia (o usa colores forzados) ve una superficie sólida */
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --vl-luz: linear-gradient(transparent, transparent);
+        --vl-borde: 0 10px 30px rgb(0 0 0 / 0.32);
+    }
+
+    :where(.portada-nav, .portada-acceso, .boton-cristal, .destacado__panel, .destacado__mensaje, .fabrica-mision .vidrio, .lab-panel, .reproducir) {
+        --vl-fondo: rgb(var(--vl-tinte-r) var(--vl-tinte-g) var(--vl-tinte-b));
+        --vl-filtro: none;
+        --vl-lente: ;
+    }
+}
+
+@media (forced-colors: active) {
+    :where(.portada-nav, .portada-acceso, .boton-cristal, .destacado__panel, .destacado__mensaje, .fabrica-mision .vidrio, .lab-panel, .reproducir) {
+        --vl-fondo: Canvas;
+        --vl-filtro: none;
+        --vl-lente: ;
+        --vl-borde: none;
+        --vl-tinta: CanvasText;
+        border: 1px solid CanvasText;
+    }
+}
+
+
+/* ---------- REINICIO BÁSICO ---------- */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+    font-family: var(--fuente-texto);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Lo que tenga el atributo "hidden" siempre se oculta */
+[hidden] {
+    display: none !important;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+a {
+    color: var(--color-activo);
+}
+
+a:hover {
+    color: var(--color-brillo);
+}
+
+
+/* ---------- TEXTOS ---------- */
+
+h1, h2, h3 {
+    font-family: var(--fuente-titulos);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+/* Texto pequeño en mayúsculas sobre un título ("antetítulo") */
+.antetitulo {
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-activo);
+}
+
+.subtitulo {
+    font-family: var(--fuente-subtitulos);
+    color: var(--texto-suave);
+}
+
+
+/* ---------- ACCESIBILIDAD ---------- */
+
+/* Contorno visible al navegar con teclado */
+:focus-visible {
+    outline: 2px solid var(--color-brillo);
+    outline-offset: 3px;
+}
+
+/* Oculta un texto a la vista, pero lo deja para lectores de pantalla */
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Si la persona pidió "reducir movimiento" en su teléfono o computadora,
+   apagamos animaciones y transiciones en todo el sitio. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   SISTEMA DE MOVIMIENTO DE ONIRIA
+   Todas las animaciones usan estas duraciones y curvas
+   (basadas en el diccionario de movimiento: corto ≤ 1 s,
+   medio 1–3 s, largo > 3 s; ciclo de referencia 2.4 s).
+   ========================================================= */
+
+:root {
+    --mov-corto: 0.35s;      /* respuestas a un toque */
+    --mov-medio: 0.75s;      /* entradas y transiciones */
+    --mov-ciclo: 2.4s;       /* animaciones que se repiten */
+    --curva-suave: cubic-bezier(.65, 0, .35, 1);       /* acelera y desacelera */
+    --curva-salida: cubic-bezier(.2, .8, .2, 1);       /* frena al llegar */
+    --curva-sobrepaso: cubic-bezier(.2, 1.3, .4, 1);   /* se pasa un poco y se ajusta */
+}
+
+/* APERTURA CIRCULAR: cada sala aparece por un círculo que se abre
+   desde el centro y llega al final a las esquinas. */
+@property --iris { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+body.interior::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 6000;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, #1b1f3d, var(--color-principal) 70%);
+    -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--iris), #000 calc(var(--iris) + 1.5px));
+    mask: radial-gradient(circle at 50% 50%, transparent var(--iris), #000 calc(var(--iris) + 1.5px));
+    animation: iris-abrir var(--mov-medio) var(--curva-suave) 0.05s both;
+}
+
+/* Al salir de la sala, el círculo se cierra antes de cambiar de página */
+body.interior.saliendo::before {
+    animation: iris-cerrar 0.4s var(--curva-suave) both;
+}
+
+/* Al terminar de abrirse se oculta (no queda una capa encima de la página) */
+@keyframes iris-abrir {
+    0%   { --iris: 0px; visibility: visible; }
+    99%  { --iris: 110vmax; visibility: visible; }
+    100% { --iris: 110vmax; visibility: hidden; }
+}
+
+@keyframes iris-cerrar {
+    from { --iris: 110vmax; visibility: visible; }
+    to   { --iris: 0px; visibility: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.interior::before {
+        display: none;
+    }
+}
+
+/* TRAYECTORIA: monedas que vuelan a tu saldo (las crea js/navegacion.js) */
+.moneda-vuela {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 5000;
+    pointer-events: none;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    filter: drop-shadow(0 0 8px rgba(244, 215, 123, 0.7));
+}
+
+.moneda-vuela .moneda {
+    display: block;
+}
+
+.ganancia-flota {
+    position: fixed;
+    z-index: 5000;
+    pointer-events: none;
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-brillo);
+    text-shadow: 0 0 10px rgba(244, 215, 123, 0.6);
+}
+
+/* LETRAS ESCALONADAS: mientras suben, cada letra es dorada sólida */
+.escalonando {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: var(--color-brillo) !important;
+}
+
+.escalonando .letra {
+    display: inline-block;
+    white-space: pre;
+}

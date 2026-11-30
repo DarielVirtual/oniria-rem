@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Términos y condiciones · Oniria</title>
+    <meta name="description" content="Términos y condiciones y aviso de privacidad de Oniria REM Corporation.">
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#f4f0e8">
+    <link rel="icon" type="image/svg+xml" href="assets/iconos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/iconos/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+
+    <link rel="preload" href="assets/fuentes/literata-regular.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/lectura.css">
+    <link rel="stylesheet" href="css/terminos.css">
+</head>
+
+<!-- =========================================================
+     TÉRMINOS Y CONDICIONES (página pública: no pide sesión)
+     El texto está en js/terminos.js (el mismo que se ve al registrarse).
+========================================================== -->
+
+<body class="lectura-pagina terminos-pagina">
+
+    <header class="terminos-barra">
+        <a class="boton-libro" href="index.html" id="volverTerminos">← Volver</a>
+        <a href="index.html" aria-label="Oniria, inicio"><img class="terminos-barra__logo" src="assets/img/comun/oniria-logo-corto.svg" alt="Oniria" width="140" height="50"></a>
+    </header>
+
+    <main class="lectura terminos" id="terminos">
+        <header class="terminos__cabeza">
+            <p class="encabezado__numero">Oniria REM Corporation</p>
+            <h1 class="encabezado__titulo">Términos y condiciones</h1>
+            <p class="encabezado__meta" id="fechaTerminos"></p>
+        </header>
+        <nav class="terminos__nav" aria-label="Secciones" id="indiceTerminos"></nav>
+        <div class="terminos__texto" id="textoTerminos">
+            <noscript>Para leer los términos necesitas activar JavaScript.</noscript>
+        </div>
+    </main>
+
+    <script src="js/terminos.js"></script>
+    <script>
+        document.getElementById('fechaTerminos').textContent = 'Última actualización: ' + Terminos.FECHA;
+        document.getElementById('indiceTerminos').innerHTML = Terminos.indice();
+        document.getElementById('textoTerminos').innerHTML = Terminos.html(2);
+        // Si llegaste desde otra página del sitio, "Volver" regresa ahí
+        if (document.referrer && document.referrer.indexOf(location.origin) === 0) {
+            document.getElementById('volverTerminos').addEventListener('click', function (e) { e.preventDefault(); history.back(); });
+        }
+    </script>
+    <script src="js/registrar-sw.js"></script>
+</body>
+
+</html>

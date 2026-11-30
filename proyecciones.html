@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sala de proyecciones · Oniria</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#11162b">
+    <link rel="icon" type="image/svg+xml" href="assets/iconos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/iconos/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+
+    <!-- Fuentes con prioridad: se descargan desde el inicio (mejora la velocidad de carga) -->
+    <link rel="preload" href="assets/fuentes/unbounded.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/fuentes/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/navegacion.css">
+    <link rel="stylesheet" href="css/proyecciones.css">
+
+    <script src="js/sesion.js"></script>
+    <script>Sesion.exigir();</script>
+</head>
+
+<!-- =========================================================
+     SALA DE PROYECCIONES · Piso 2 · Canales
+     Cada canal tiene su pantalla; al entrar toma su propio estilo.
+     Los canales se editan en js/proyecciones.js (lista CANALES).
+========================================================== -->
+
+<body class="interior" data-pagina="proyecciones">
+
+    <div id="navegacion"></div>
+
+    <main class="proyecciones">
+
+        <!-- La sala: una pantalla por canal -->
+        <section class="sala" id="sala" aria-labelledby="tituloSala">
+            <div class="sala__haz" aria-hidden="true"></div>
+            <h1 class="solo-lectores" id="tituloSala">Sala de proyecciones · Canales de la casa</h1>
+
+            <!-- Cartelera: videos destacados que rotan (js/proyecciones.js) -->
+            <div class="cartelera" id="cartelera" aria-roledescription="carrusel" aria-label="Destacados"></div>
+
+            <!-- Un acceso por canal -->
+            <div class="hubs-cabeza">
+                <p class="antetitulo">Sala de proyecciones · Piso 2</p>
+                <!-- Oniris escondido detrás de la utilería (js/oniris.js) -->
+                <div class="escondite escondite--proyecciones" data-oniris="despistado"></div>
+                <h2>Canales de la casa</h2>
+                <p class="ganar" id="ganarSala"></p>
+            </div>
+            <div class="pantallas" id="pantallas"></div>
+
+            <!-- Filas de contenido de todos los canales -->
+            <div class="filas" id="filas"></div>
+            <div class="butacas" aria-hidden="true"></div>
+        </section>
+
+        <!-- La página del canal (se dibuja desde js/proyecciones.js) -->
+        <section class="canal" id="canal" aria-labelledby="nombreCanal" hidden></section>
+
+    </main>
+
+    <!-- Reproductor de videos (YouTube o archivos propios del estudio) -->
+    <div class="ventana reproductor" id="reproductor" role="dialog" aria-modal="true" aria-labelledby="tituloReproductor">
+        <div class="ventana__panel reproductor__panel">
+            <button class="ventana__cerrar" type="button" aria-label="Cerrar">&times;</button>
+            <h2 class="ventana__titulo reproductor__titulo" id="tituloReproductor"></h2>
+            <div class="reproductor__marco"></div>
+            <p class="premio" id="premioVideo" role="status" hidden></p>
+            <a class="reproductor__externo" id="enlaceYoutube" href="#" target="_blank" rel="noopener" hidden>¿No carga? Míralo en YouTube ↗</a>
+        </div>
+    </div>
+
+    <div id="pie"></div>
+
+    <script src="js/economia.js"></script>
+    <script src="js/navegacion.js"></script>
+    <script src="js/logros.js"></script>
+    <script src="js/oniris.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/proyecciones.js"></script>
+    <script src="js/aparecer.js"></script>
+    <script src="js/registrar-sw.js"></script>
+
+</body>
+
+</html>

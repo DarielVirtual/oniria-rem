@@ -1,0 +1,643 @@
+/* =========================================================
+   ONIRIA · NAVEGACIÓN
+   Barra superior (computadora), elevador (celular) y pie de página.
+   El HTML lo crea js/navegacion.js
+   ========================================================= */
+
+
+/* ---------- BARRA SUPERIOR ---------- */
+
+/* Mientras js/navegacion.js dibuja la barra, guardamos su lugar
+   (así la página no "brinca" hacia abajo al aparecer) */
+#navegacion {
+    display: block;
+    height: calc(clamp(110px, 10vw, 140px) * 66 / 140 + max(12px, env(safe-area-inset-top)) + 12px + 1px);
+}
+
+.barra {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 28px);
+    padding: 12px clamp(14px, 3vw, 40px);
+    padding-top: max(12px, env(safe-area-inset-top));
+
+    background: linear-gradient(180deg, rgba(17, 22, 43, 0.92), rgba(17, 22, 43, 0.78));
+    border-bottom: 1px solid rgba(184, 167, 232, 0.14);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    transition: transform 0.45s cubic-bezier(.2, .8, .2, 1), padding 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+/* Al bajar, la barra se compacta; si sigues bajando se esconde y al subir regresa */
+.barra--compacta {
+    padding-top: max(7px, env(safe-area-inset-top));
+    padding-bottom: 7px;
+    background: rgba(13, 17, 34, 0.94);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.barra--oculta {
+    transform: translateY(-110%);
+}
+
+.barra__logo {
+    flex: none;
+}
+
+.barra__logo img {
+    width: clamp(110px, 10vw, 140px);
+    height: auto;
+    transition: filter 0.3s ease, transform 0.3s ease, width 0.35s ease;
+}
+
+.barra--compacta .barra__logo img {
+    width: clamp(96px, 8.6vw, 120px);
+}
+
+.barra__logo:hover img {
+    filter: drop-shadow(0 0 10px rgba(255, 216, 42, 0.45));
+    transform: rotate(-2deg) scale(1.03);
+}
+
+.barra__nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+}
+
+/* Las salas van dentro de una píldora de vidrio */
+.barra__nav ul {
+    position: relative;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 0 0 1px rgba(184, 167, 232, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Marcador que se desliza hacia la sala bajo el mouse (lo mueve js/navegacion.js) */
+.barra__marcador {
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 0;
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(150, 132, 222, 0.62), rgba(117, 100, 184, 0.5));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 18px rgba(117, 100, 184, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.42s cubic-bezier(.3, 1.3, .4, 1), width 0.42s cubic-bezier(.3, 1.3, .4, 1), opacity 0.25s ease, background 0.3s ease;
+}
+
+.barra__marcador.es-hover {
+    background: linear-gradient(180deg, rgba(244, 215, 123, 0.28), rgba(229, 184, 75, 0.18));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1px rgba(244, 215, 123, 0.35);
+}
+
+.barra__nav li {
+    position: relative;
+    z-index: 1;
+}
+
+.barra__nav li.barra__marcador {
+    position: absolute;
+    z-index: 0;
+}
+
+.barra__enlace {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px clamp(10px, 1.1vw, 16px);
+    border-radius: 999px;
+
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+a.barra__enlace:hover,
+a.barra__enlace:focus-visible {
+    color: #fff;
+}
+
+/* Sala en la que estás */
+.barra__enlace[aria-current="page"] {
+    color: #fff;
+}
+
+/* Sin JavaScript: la sala actual se marca con fondo */
+.sin-marcador .barra__enlace[aria-current="page"] {
+    background: rgba(117, 100, 184, 0.5);
+}
+
+/* Salas que aún no abren */
+.barra__enlace--cerrado {
+    color: rgba(255, 255, 255, 0.45);
+    cursor: not-allowed;
+}
+
+.barra__enlace small {
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-recompensa);
+    line-height: 1;
+}
+
+/* Menú del usuario */
+.barra__usuario {
+    position: relative;
+}
+
+.barra__usuario .boton-icono {
+    width: 46px;
+    height: 46px;
+}
+
+/* Mini avatar en el botón de usuario (js/avatar.js) */
+.boton-icono.con-avatar {
+    padding: 0;
+    overflow: hidden;
+}
+
+.boton-icono.con-avatar .avatar {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.barra__usuario .boton-icono {
+    transition: transform 0.3s cubic-bezier(.2, 1.3, .4, 1), box-shadow 0.3s ease;
+}
+
+.barra__usuario .boton-icono:hover,
+.barra__usuario .boton-icono[aria-expanded="true"] {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 2px var(--color-brillo), 0 0 22px rgba(244, 215, 123, 0.45);
+}
+
+.menu-usuario {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 260px;
+    padding: 16px;
+
+    border: 1px solid var(--vidrio-borde);
+    border-radius: 18px;
+    background:
+        radial-gradient(120% 70% at 100% 0%, rgba(117, 100, 184, 0.4), transparent 60%),
+        rgba(30, 27, 60, 0.96);
+    box-shadow: 0 22px 50px rgba(9, 11, 21, 0.65);
+    transform-origin: top right;
+    animation: menu-abre 0.32s cubic-bezier(.2, 1.3, .4, 1);
+}
+
+@keyframes menu-abre {
+    from { opacity: 0; transform: translateY(-8px) scale(0.94); }
+}
+
+.menu-usuario__cabeza {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.menu-usuario__avatar {
+    flex: none;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 0 2px rgba(244, 215, 123, 0.6);
+}
+
+.menu-usuario__avatar .avatar {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.menu-usuario__cabeza strong {
+    margin-bottom: 0;
+}
+
+.menu-usuario__perfil {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #f8e29a, #e5b84b);
+    color: var(--color-principal);
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.menu-usuario__perfil:hover {
+    color: var(--color-principal);
+    transform: translateY(-1px);
+    box-shadow: 0 0 22px rgba(244, 215, 123, 0.45);
+}
+
+.menu-usuario p {
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+}
+
+.menu-usuario strong {
+    display: block;
+    margin-bottom: 12px;
+    font-family: var(--fuente-titulos);
+    color: var(--color-recompensa);
+}
+
+/* Saldo de tokens (abre la billetera) */
+.saldo {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 14px 0 10px;
+    border: 1px solid rgba(229, 184, 75, 0.45);
+    border-radius: 999px;
+    background: rgba(9, 11, 21, 0.45);
+    color: var(--color-brillo);
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.saldo:hover {
+    border-color: var(--color-recompensa);
+    background: rgba(229, 184, 75, 0.12);
+}
+
+.saldo .moneda {
+    flex: none;
+}
+
+/* Pequeño brinco cuando el saldo cambia */
+.saldo.cambio .moneda {
+    animation: moneda-brinco 0.6s cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes moneda-brinco {
+    30% { transform: translateY(-5px) rotate(-12deg) scale(1.15); }
+    100% { transform: none; }
+}
+
+/* Ajuste del vidrio líquido (js/vidrio.js): 0 = casi transparente, 1 = normal, 1.5 = más denso */
+.menu-usuario__ajuste {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+}
+
+.menu-usuario__ajuste input {
+    width: 100%;
+    accent-color: var(--color-recompensa);
+}
+
+/* Botón del elevador (solo en celular y tablet) */
+.boton-elevador {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 46px;
+    height: 46px;
+
+    border: 2px solid var(--color-recompensa);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #4a3f86, var(--color-institucional));
+    color: var(--color-brillo);
+    font-size: 0.6rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(229, 184, 75, 0.35);
+}
+
+@media (max-width: 1020px) {
+    .barra {
+        justify-content: space-between;
+    }
+
+    .barra__nav {
+        display: none;
+    }
+
+    .boton-elevador {
+        display: flex;
+    }
+
+    .barra__usuario {
+        margin-left: auto;
+    }
+
+    .saldo {
+        margin-left: auto;
+        height: 38px;
+        padding: 0 11px 0 8px;
+    }
+
+    .saldo + .barra__usuario {
+        margin-left: 0;
+    }
+}
+
+
+/* ---------- ELEVADOR ---------- */
+
+.sin-scroll {
+    overflow: hidden;
+}
+
+.elevador {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    overflow: hidden;
+
+    display: grid;
+    place-items: center;
+    padding: 20px;
+
+    background: radial-gradient(ellipse at 50% 0%, #2a2450, var(--color-texto-oscuro) 70%);
+}
+
+.elevador[hidden] {
+    display: none;
+}
+
+.elevador__cabina {
+    width: 100%;
+    max-width: 400px;
+    padding: 22px 20px 18px;
+
+    border: 2px solid rgba(229, 184, 75, 0.7);
+    border-radius: 26px;
+    background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 6px),
+        linear-gradient(170deg, #3a3268, var(--color-principal));
+    box-shadow:
+        inset 0 0 0 6px rgba(9, 11, 21, 0.5),
+        0 0 60px rgba(117, 100, 184, 0.35);
+}
+
+/* Pantalla de pisos */
+.elevador__pantalla {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 150px;
+    margin: 0 auto 10px;
+    padding: 8px 14px;
+
+    border: 2px solid #1d1a33;
+    border-radius: 10px;
+    background: #07080f;
+    box-shadow: inset 0 0 18px rgba(229, 184, 75, 0.25);
+
+    font-family: var(--fuente-titulos);
+    color: var(--color-recompensa);
+    text-shadow: 0 0 10px rgba(229, 184, 75, 0.9);
+}
+
+.elevador__flecha {
+    font-size: 0.9rem;
+}
+
+.elevador__indicador {
+    min-width: 2ch;
+    font-size: 1.9rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.elevador__titulo {
+    margin-bottom: 16px;
+    text-align: center;
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--texto-suave);
+}
+
+/* Botones de pisos */
+.elevador__botones {
+    display: grid;
+    gap: 10px;
+}
+
+.elevador__boton {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 12px 8px 8px;
+
+    border-radius: 999px;
+    background: rgba(9, 11, 21, 0.35);
+    color: var(--color-blanco);
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+a.elevador__boton:hover {
+    color: var(--color-blanco);
+    background: rgba(117, 100, 184, 0.3);
+}
+
+/* El botón redondo de latón con el número */
+.elevador__num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+
+    border: 2px solid #b8913a;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f4d77b, #b8913a 70%);
+    color: var(--color-texto-oscuro);
+    box-shadow: inset 0 -3px 6px rgba(9, 11, 21, 0.35), 0 2px 6px rgba(9, 11, 21, 0.5);
+
+    font-family: var(--fuente-titulos);
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.elevador__nombre {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--fuente-subtitulos);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.elevador__nombre small {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-recompensa);
+}
+
+/* Piso actual: anillo lila */
+.elevador__boton.es-actual .elevador__num {
+    background: radial-gradient(circle at 35% 30%, #e8e0ff, var(--color-activo) 70%);
+    border-color: var(--color-activo);
+    box-shadow: 0 0 0 4px rgba(184, 167, 232, 0.35);
+}
+
+/* Piso elegido: se enciende */
+.elevador__boton.encendido .elevador__num {
+    background: radial-gradient(circle at 35% 30%, #fff6d6, var(--color-brillo) 60%);
+    box-shadow: 0 0 18px 4px rgba(244, 215, 123, 0.85);
+}
+
+/* Pisos cerrados */
+.elevador__boton.es-cerrado {
+    opacity: 0.5;
+}
+
+.elevador__boton.es-cerrado .elevador__num {
+    filter: grayscale(1);
+}
+
+.elevador__pie {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--vidrio-borde);
+}
+
+.elevador__accion {
+    padding: 8px 4px;
+    border: none;
+    background: none;
+    color: var(--color-activo);
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.elevador__accion:hover {
+    color: var(--color-brillo);
+}
+
+/* Puertas metálicas que se abren hacia los lados */
+.elevador__puerta {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50.5%;
+    z-index: 2;
+
+    background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 5px),
+        linear-gradient(90deg, #262046, #3d3570 50%, #262046);
+    transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.elevador__puerta--izq {
+    left: 0;
+    border-right: 2px solid #b8913a;
+}
+
+.elevador__puerta--der {
+    right: 0;
+    border-left: 2px solid #b8913a;
+}
+
+/* Detalle: el logo de la luna partido entre las dos puertas */
+.elevador__puerta::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 120px;
+    height: 120px;
+    margin-top: -60px;
+    background: url("../assets/img/comun/oniria-isotipo.svg") center / contain no-repeat;
+    opacity: 0.35;
+    border-radius: 50%;
+}
+
+.elevador__puerta--izq::after { right: -60px; clip-path: inset(0 50% 0 0); }
+.elevador__puerta--der::after { left: -60px;  clip-path: inset(0 0 0 50%); }
+
+.elevador.abierto .elevador__puerta--izq { transform: translateX(-101%); }
+.elevador.abierto .elevador__puerta--der { transform: translateX(101%); }
+
+
+/* ---------- PIE DE PÁGINA ---------- */
+
+.pie {
+    padding: 26px 20px calc(22px + env(safe-area-inset-bottom));
+    text-align: center;
+    background: var(--color-texto-oscuro);
+    border-top: 1px solid var(--vidrio-borde);
+}
+
+.pie__frase {
+    font-family: var(--fuente-titulos);
+    font-size: clamp(0.95rem, 2.4vw, 1.25rem);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.pie__derechos {
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .barra,
+    .barra__marcador,
+    .menu-usuario {
+        transition: none;
+        animation: none;
+    }
+}
+
+.pie__derechos a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}

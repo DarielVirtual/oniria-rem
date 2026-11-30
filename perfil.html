@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mi perfil · Oniria</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#11162b">
+    <link rel="icon" type="image/svg+xml" href="assets/iconos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/iconos/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+
+    <link rel="preload" href="assets/fuentes/unbounded.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/fuentes/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/navegacion.css">
+    <link rel="stylesheet" href="css/laboratorio.css">
+    <link rel="stylesheet" href="css/perfil.css">
+
+    <script src="js/bd.js"></script>
+    <script src="js/sesion.js"></script>
+    <script>Sesion.exigir();</script>
+</head>
+
+<!-- =========================================================
+     MI PERFIL · se abre tocando tu personaje en la esquina
+     Avatar (js/avatar.js), logros y movimientos de tokens (js/perfil.js)
+========================================================== -->
+
+<body class="interior" data-pagina="perfil">
+
+    <div id="navegacion"></div>
+
+    <main class="laboratorio perfil">
+
+        <!-- Tarjeta de presentación -->
+        <header class="perfil-tarjeta">
+            <div class="perfil-tarjeta__avatar" id="perfilAvatar" aria-hidden="true"></div>
+            <div class="perfil-tarjeta__datos">
+                <p class="antetitulo">Mi perfil</p>
+                <h1 id="perfilNombre">Visitante</h1>
+                <p class="perfil-tarjeta__titulo" id="perfilTitulo"></p>
+                <ul class="perfil-cifras">
+                    <li><strong id="perfilSaldo">0</strong><span>tokens</span></li>
+                    <li><strong id="perfilLogros">0</strong><span>logros</span></li>
+                    <li><strong id="perfilPiezas">0</strong><span>piezas</span></li>
+                </ul>
+            </div>
+            <button class="boton-cristal perfil-tarjeta__billetera" type="button" data-abrir-billetera>
+                <span class="boton-cristal__play" aria-hidden="true" id="perfilMoneda"></span>
+                Mi billetera
+            </button>
+        </header>
+
+        <section class="lab-panel lab-panel--avatar" id="avatarEditor" tabindex="-1" aria-labelledby="tituloAvatar">
+            <h2 id="tituloAvatar">Tu avatar</h2>
+            <p class="lab-panel__nota">Es solo cosmético: no da ventajas. Puedes probar cualquier pieza antes de comprarla.</p>
+            <div class="avatar-mesa">
+                <div class="avatar-vista-col">
+                    <div class="avatar-vista" id="avatarVista"></div>
+                    <p class="avatar-nombre" id="avatarNombre"></p>
+                    <p class="avatar-titulo" id="avatarTitulo"></p>
+                </div>
+                <div class="avatar-controles">
+                    <div class="avatar-grupos" id="avatarGrupos" role="group" aria-label="Partes del avatar"></div>
+                    <div class="avatar-opciones" id="avatarOpciones"></div>
+                    <p class="avatar-mensaje" id="avatarMensaje" role="status"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lab-panel lab-panel--logros" aria-labelledby="tituloLogros">
+            <div class="logros__cabeza">
+                <h2 id="tituloLogros">Logros</h2>
+                <p class="logros__cuenta" id="cuentaLogros"></p>
+            </div>
+            <p class="lab-panel__nota" id="notaLogros"></p>
+            <ul class="logros" id="listaLogros"></ul>
+        </section>
+
+        <!-- Oniris encontrados (js/oniris.js) -->
+        <section class="lab-panel hogar-oniris" aria-labelledby="tituloOniris">
+            <div class="logros__cabeza">
+                <h2 id="tituloOniris">Hogar de los Oniris</h2>
+                <p class="logros__cuenta" id="cuentaOniris"></p>
+            </div>
+            <p class="lab-panel__nota" id="notaOniris"></p>
+            <div class="hogar" aria-hidden="true">
+                <img class="hogar__casa" src="assets/img/oniris/hogar.webp" alt="" width="900" height="467" loading="lazy">
+                <div class="hogar__vecinos" id="vecinosOniris"></div>
+            </div>
+            <ul class="hogar__lista" id="listaOniris"></ul>
+        </section>
+
+        <!-- Tu cuenta: leer, editar y eliminar (CRUD en IndexedDB, js/cuenta.js) -->
+        <section class="lab-panel cuenta" aria-labelledby="tituloCuenta">
+            <h2 id="tituloCuenta">Tu cuenta</h2>
+            <p class="lab-panel__nota">Tu cuenta se guarda en la base de datos de este navegador (IndexedDB). No se envía a ningún servidor.</p>
+
+            <dl class="cuenta__datos">
+                <div><dt>Correo</dt><dd id="cuentaCorreo">—</dd></div>
+                <div><dt>Miembro desde</dt><dd id="cuentaCreado">—</dd></div>
+                <div><dt>Términos aceptados</dt><dd id="cuentaTerminos">—</dd></div>
+            </dl>
+
+            <form class="cuenta__form" id="formCuenta">
+                <label for="cuentaNombre">Nombre o apodo</label>
+                <div class="cuenta__fila">
+                    <input type="text" id="cuentaNombre" required maxlength="30" autocomplete="nickname">
+                    <button class="boton boton--dorado" type="submit">Guardar cambios</button>
+                </div>
+                <p class="cuenta__mensaje" id="cuentaMensaje" role="status"></p>
+            </form>
+
+            <div class="cuenta__peligro">
+                <button class="boton-chico cuenta__eliminar" type="button" id="eliminarCuenta">Eliminar mi cuenta</button>
+                <div class="cuenta__confirmar" id="confirmarEliminar" hidden>
+                    <p>Se borrarán tu cuenta y todo tu progreso en este navegador: tokens, logros, avatar y oniris. No se puede deshacer.</p>
+                    <div class="cuenta__botones">
+                        <button class="boton-chico cuenta__eliminar" type="button" id="siEliminar">Sí, eliminar mi cuenta</button>
+                        <button class="boton-chico" type="button" id="noEliminar">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Movimientos de tokens -->
+        <section class="lab-panel perfil-historial" aria-labelledby="tituloHistorial">
+            <h2 id="tituloHistorial">Últimos movimientos</h2>
+            <ul class="historial" id="perfilHistorial"></ul>
+            <p class="aviso">Prototipo académico: los tokens y los pagos son simulados y no tienen valor monetario.</p>
+        </section>
+
+    </main>
+
+    <div id="pie"></div>
+
+    <script src="js/economia.js"></script>
+    <script src="js/navegacion.js"></script>
+    <script src="js/logros.js"></script>
+    <script src="js/oniris.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/perfil.js"></script>
+    <script src="js/cuenta.js"></script>
+    <script src="js/vidrio.js"></script>
+    <script src="js/registrar-sw.js"></script>
+
+</body>
+
+</html>

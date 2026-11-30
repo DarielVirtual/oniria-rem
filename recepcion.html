@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Recepción · Oniria</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#11162b">
+    <link rel="icon" type="image/svg+xml" href="assets/iconos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/iconos/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+
+    <!-- Fuentes con prioridad: se descargan desde el inicio (mejora la velocidad de carga) -->
+    <link rel="preload" href="assets/fuentes/unbounded.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/fuentes/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/navegacion.css">
+    <link rel="stylesheet" href="css/recepcion.css">
+
+    <!-- Si nadie ha iniciado sesión, regresa al landing -->
+    <script src="js/sesion.js"></script>
+    <script>Sesion.exigir();</script>
+    <!-- Oculta lo que entra con animación hasta que arranca -->
+    <script>
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('preparando');
+    </script>
+</head>
+
+<!-- =========================================================
+     RECEPCIÓN (HUB) · Planta baja del edificio Oniria
+========================================================== -->
+
+<body class="interior" data-pagina="recepcion">
+
+    <!-- Aquí se dibuja la barra de navegación y el elevador (js/navegacion.js) -->
+    <div id="navegacion"></div>
+
+    <main>
+
+        <!-- =====================================================
+             VESTÍBULO: video de la recepción a pantalla completa,
+             saludo, tu progreso y polvo de luz que sigue al mouse.
+             Si el video no carga (o sin internet), se ve la imagen "poster".
+        ====================================================== -->
+        <section class="vestibulo" aria-labelledby="tituloVestibulo">
+            <div class="vestibulo__escena" aria-hidden="true">
+                <video class="vestibulo__video" autoplay muted loop playsinline preload="metadata"
+                       poster="assets/img/recepcion/recepcion_portada.webp">
+                    <source src="assets/img/recepcion/recepcion_portada_web.mp4" type="video/mp4">
+                </video>
+            </div>
+            <canvas class="vestibulo__polvo" id="polvo" data-puerta-x="0.5" data-puerta-y="0.2" data-apretar="-1.1" aria-hidden="true"></canvas>
+            <div class="vestibulo__velo" aria-hidden="true"></div>
+
+            <div class="vestibulo__copia">
+                <p class="vestibulo__kicker" data-entrada="desenfoque">Recepción · Planta baja</p>
+                <h1 class="vestibulo__titulo" id="tituloVestibulo">
+                    <span class="linea" data-entrada="linea">Bienvenido,</span>
+                    <span class="linea linea--oro" data-entrada="letras" id="nombreUsuario">visitante</span>
+                </h1>
+                <p class="vestibulo__texto" data-entrada="sube">Elige una sala del edificio o sigue donde te quedaste.</p>
+
+                <!-- Tu progreso (lo llena js/recepcion.js) -->
+                <ul class="progreso" data-entrada="sube" aria-label="Tu progreso">
+                    <li><button type="button" class="progreso__chip" data-abrir-billetera>
+                        <span class="progreso__icono" id="progresoMoneda" aria-hidden="true"></span>
+                        <strong id="progresoSaldo">0</strong> tokens</button></li>
+                    <li><a class="progreso__chip" href="perfil.html#listaLogros">
+                        <span class="progreso__icono" aria-hidden="true">🏆</span>
+                        <strong id="progresoLogros">0/0</strong> logros</a></li>
+                    <li><a class="progreso__chip" href="biblioteca.html">
+                        <span class="progreso__icono" aria-hidden="true">📼</span>
+                        <strong id="progresoPiezas">0</strong> desbloqueadas</a></li>
+                </ul>
+
+                <div class="vestibulo__acciones" data-entrada="sube">
+                    <a class="boton-portada" href="biblioteca.html" id="botonPrincipal">
+                        <span>Ir a la Biblioteca</span>
+                        <span class="boton-portada__flecha" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+                        </span>
+                    </a>
+                    <a class="boton-cristal" href="laboratorio.html" id="botonDiario">
+                        <span class="boton-cristal__play" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>
+                        </span>
+                        <span id="textoDiario">Girar la ruleta de hoy</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="vestibulo__esquina" data-entrada="sube">
+                <a class="vestibulo__bajar" href="#salas">Desliza para ver las salas</a>
+                <i aria-hidden="true"></i>
+                <button class="sonido" type="button" id="botonSonido" aria-pressed="false" aria-label="Sonido ambiente">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/>
+                        <path class="sonido__ondas" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>
+                        <path class="sonido__x" d="m16 10 4 4m0-4-4 4"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             SALAS DEL EDIFICIO
+             Cada tarjeta lleva a su sala. La insignia (arriba a la
+             izquierda) la llena js/recepcion.js con tu progreso.
+        ====================================================== -->
+        <section class="salas" id="salas" aria-labelledby="tituloSalas">
+            <div class="salas__cabeza">
+                <h2 id="tituloSalas">Salas del edificio</h2>
+                <button class="salas__elevador" type="button" id="abrirElevador">Tomar el elevador <span aria-hidden="true">›</span></button>
+            </div>
+            <div class="salas__fila">
+                <a class="piso-tarjeta" href="biblioteca.html">
+                    <img src="assets/img/recepcion/biblioteca.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+                    <span class="piso-tarjeta__insignia" data-insignia="biblioteca" hidden></span>
+                    <span class="piso-tarjeta__info">
+                        <small>Piso 1 · Archivo</small>
+                        <strong>Biblioteca</strong>
+                        <span>Cómics, novelas, animación e ilustraciones. El primer capítulo es gratis.</span>
+                    </span>
+                    <span class="piso-tarjeta__ir" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </a>
+                <a class="piso-tarjeta" href="proyecciones.html">
+                    <img src="assets/img/recepcion/proyecciones.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+                    <span class="piso-tarjeta__insignia" data-insignia="proyecciones" hidden></span>
+                    <span class="piso-tarjeta__info">
+                        <small>Piso 2 · Canales</small>
+                        <strong>Proyecciones</strong>
+                        <span>Los canales de la casa, cada uno con su propio estilo.</span>
+                    </span>
+                    <span class="piso-tarjeta__ir" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </a>
+                <a class="piso-tarjeta" href="laboratorio.html">
+                    <img src="assets/img/recepcion/laboratorio.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+                    <span class="piso-tarjeta__insignia" data-insignia="laboratorio" hidden></span>
+                    <span class="piso-tarjeta__info">
+                        <small>Piso 3 · Ruleta y trivia</small>
+                        <strong>Laboratorio</strong>
+                        <span>Ruleta, trivia y el videojuego Cazasueños para ganar tokens.</span>
+                    </span>
+                    <span class="piso-tarjeta__ir" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </a>
+                <a class="piso-tarjeta" href="fabrica.html">
+                    <img src="assets/img/recepcion/fabrica.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+                    <span class="piso-tarjeta__insignia" data-insignia="fabrica" hidden></span>
+                    <span class="piso-tarjeta__info">
+                        <small>Piso 4 · Nosotros</small>
+                        <strong>Fábrica de sueños</strong>
+                        <span>Quiénes somos y cómo convertimos ideas en historias.</span>
+                    </span>
+                    <span class="piso-tarjeta__ir" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </a>
+                <a class="piso-tarjeta" href="comunicaciones.html">
+                    <img src="assets/img/recepcion/comunicaciones.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+                    <span class="piso-tarjeta__insignia" data-insignia="comunicaciones" hidden></span>
+                    <span class="piso-tarjeta__info">
+                        <small>Piso 5 · Contacto</small>
+                        <strong>Comunicaciones</strong>
+                        <span>Cuéntanos tu idea o tu proyecto.</span>
+                    </span>
+                    <span class="piso-tarjeta__ir" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </a>
+            </div>
+        </section>
+
+
+        <!-- =====================================================
+             CÓMO FUNCIONA: qué es Oniria y sus dos líneas
+             Cambia los textos aquí.
+        ====================================================== -->
+        <section class="como" aria-labelledby="tituloComo">
+            <div class="como__intro" data-aparecer>
+                <p class="antetitulo">Cómo funciona</p>
+                <h2 id="tituloComo">Un estudio que fabrica sueños y el edificio donde los guarda</h2>
+                <p>
+                    Oniria tiene dos partes. El <strong>estudio</strong> crea historias propias: cómics, novelas,
+                    ilustraciones, animaciones y experiencias inmersivas. Esta <strong>app</strong> es su galería:
+                    aquí las exploras y las desbloqueas con tokens que ganas jugando o que puedes comprar.
+                </p>
+            </div>
+
+            <ol class="como__pasos">
+                <li class="paso" data-aparecer>
+                    <span class="paso__num" aria-hidden="true">1</span>
+                    <svg class="paso__icono" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>
+                    <h3>Explora</h3>
+                    <p>En la Biblioteca está todo el catálogo. El primer capítulo de cada historia es gratis y lo demás tiene vista previa.</p>
+                    <a class="paso__enlace" href="biblioteca.html">Ir a la Biblioteca <span aria-hidden="true">→</span></a>
+                </li>
+                <li class="paso" data-aparecer>
+                    <span class="paso__num" aria-hidden="true">2</span>
+                    <svg class="paso__icono" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 5v16M4 13h16M6.3 7.3l11.4 11.4M17.7 7.3 6.3 18.7"/><path d="M10 2.5h4L12 5z" fill="currentColor"/></svg>
+                    <h3>Gana tokens</h3>
+                    <p>Cada día: un giro de ruleta, 5 preguntas de trivia y 3 partidas de Cazasueños en el Laboratorio, y tokens por ver videos en Proyecciones. Además hay 12 logros y empiezas con 50 tokens de regalo.</p>
+                    <a class="paso__enlace" href="laboratorio.html">Ir al Laboratorio <span aria-hidden="true">→</span></a>
+                </li>
+                <li class="paso" data-aparecer>
+                    <span class="paso__num" aria-hidden="true">3</span>
+                    <svg class="paso__icono" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9"/><path d="M18 12v3"/><path d="M15.5 12v2.5"/></svg>
+                    <h3>Desbloquea</h3>
+                    <p>Cada pieza tiene un precio fijo en tokens, sin azar ni sorpresas. Si quieres avanzar más rápido, puedes comprar un paquete.</p>
+                    <button class="paso__enlace" type="button" data-abrir-billetera>Ver mi billetera <span aria-hidden="true">→</span></button>
+                </li>
+                <li class="paso" data-aparecer>
+                    <span class="paso__num" aria-hidden="true">4</span>
+                    <svg class="paso__icono" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M14.5 6.5a2.5 2.5 0 0 1-2 3"/></svg>
+                    <h3>Personaliza</h3>
+                    <p>Con tus tokens y logros vistes a tu avatar: fondos, accesorios, marcos, mascota y títulos. Es solo cosmético.</p>
+                    <a class="paso__enlace" href="perfil.html#avatarEditor">Ir a mi avatar <span aria-hidden="true">→</span></a>
+                </li>
+            </ol>
+
+            <p class="aviso como__aviso">Prototipo académico: los tokens y los pagos son simulados y no tienen valor monetario.</p>
+        </section>
+
+
+        <!-- =====================================================
+             DESTACADO: EL UMBRANTE
+             La escena son capas transparentes del mismo tamaño (1100 × 1100),
+             de la más lejana (cielo) a la más cercana (nube).
+             --d = cuánto se mueve cada capa con el mouse (0 nada · 1 mucho).
+             Al bajar por la página se abre la puerta y el Umbrante entra
+             al edificio a darte la bienvenida (js/destacado.js).
+        ====================================================== -->
+        <section class="destacado" id="destacado">
+
+            <div class="destacado__texto">
+                <p class="antetitulo">Nuevo en la Biblioteca</p>
+                <h2>Algo nuevo ha aparecido…</h2>
+
+                <div class="destacado__panel">
+                    <p>Hay historias que no basta con observar desde lejos.</p>
+                    <p>
+                        Adéntrate en el universo de <strong>El Umbrante</strong>, el relato de Dariel Bárcenas Orozco:
+                        una llave, una manzana y una puerta que también se abre por el lado de adentro.
+                    </p>
+                </div>
+
+                <a class="boton boton--dorado" href="biblioteca.html#el-umbrante">
+                    Leer el relato <span aria-hidden="true">→</span>
+                </a>
+            </div>
+
+            <div class="destacado__escena" aria-hidden="true">
+                <img class="capa-d" style="--d: 0.1" src="assets/img/recepcion/destacado_cielo.webp" alt="">
+                <img class="capa-d" style="--d: 0.15" src="assets/img/recepcion/destacado_ciudad_lejos.webp" alt="">
+                <img class="capa-d" style="--d: 0.25" src="assets/img/recepcion/destacado_ciudad_media.webp" alt="">
+                <img class="capa-d" style="--d: 0.35" src="assets/img/recepcion/destacado_ciudad_cerca.webp" alt="">
+                <img class="capa-d capa-d--marco" style="--d: 0.5" src="assets/img/recepcion/destacado_marco.webp" alt="">
+                <img class="capa-d capa-d--puerta" style="--d: 0.5" src="assets/img/recepcion/destacado_puerta.webp" alt="">
+                <img class="capa-d capa-d--luz" style="--d: 0.55" src="assets/img/recepcion/destacado_luz.webp" alt="">
+                <img class="capa-d capa-d--umbrante" style="--d: 0.7" src="assets/img/recepcion/destacado_umbrante.webp" alt="">
+                <img class="capa-d capa-d--nube" style="--d: 0.9" src="assets/img/recepcion/destacado_nube.webp" alt="">
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Aquí se dibuja el pie de página -->
+    <div id="pie"></div>
+
+    <script src="js/economia.js"></script>
+    <script src="js/navegacion.js"></script>
+    <script src="js/logros.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/aparecer.js"></script>
+    <script src="js/destacado.js"></script>
+    <script src="js/vidrio.js"></script>
+    <script src="js/polvo.js"></script>
+    <script src="js/ambiente.js"></script>
+    <script src="js/recepcion.js"></script>
+    <script src="js/registrar-sw.js"></script>
+
+</body>
+
+</html>

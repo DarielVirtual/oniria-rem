@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>El Umbrante · Oniria</title>
+    <meta name="description" content="El Umbrante, de Dariel Bárcenas Orozco. Léelo en la Biblioteca de Oniria.">
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#f4f0e8">
+    <link rel="icon" type="image/svg+xml" href="assets/iconos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/iconos/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+
+    <link rel="preload" href="assets/fuentes/literata-regular.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/fuentes/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/navegacion.css">
+    <link rel="stylesheet" href="css/lectura.css">
+
+    <script src="js/sesion.js"></script>
+    <script>Sesion.exigir();</script>
+</head>
+
+<!-- =========================================================
+     El Umbrante · modo lectura
+     Se abre desde la Biblioteca: el-umbrante.html?cap=1, ?cap=2…
+     El texto está en js/libros/el-umbrante.js
+     El diseño de la página (papel, letra) está en css/lectura.css
+========================================================== -->
+
+<body class="interior lectura-pagina" data-pagina="biblioteca">
+
+    <div id="navegacion"></div>
+
+    <div class="lectura-progreso" aria-hidden="true"><span></span></div>
+
+    <main class="lectura" id="lectura">
+        <noscript>Para leer este libro necesitas activar JavaScript.</noscript>
+    </main>
+
+    <script src="js/economia.js"></script>
+    <script src="js/navegacion.js"></script>
+    <script src="js/logros.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/libros/el-umbrante.js"></script>
+    <script src="js/explora.js"></script>
+    <script src="js/lectura.js"></script>
+    <script src="js/vidrio.js"></script>
+    <script src="js/registrar-sw.js"></script>
+</body>
+
+</html>
