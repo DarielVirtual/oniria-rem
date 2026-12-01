@@ -8,7 +8,7 @@
       Si agregan una página o imagen importante, añádanla aquí.
    ========================================================= */
 
-const VERSION = 'oniria-v37';
+const VERSION = 'oniria-v40';
 
 const ARCHIVOS = [
     './',
@@ -25,6 +25,7 @@ const ARCHIVOS = [
     'fabrica.html',
     'comunicaciones.html',
     'terminos.html',
+    'admin.html',
     'manifest.json',
     'assets/iconos/apple-touch-icon.png',
     'css/base.css',
@@ -39,6 +40,7 @@ const ARCHIVOS = [
     'css/insiders.css',
     'css/lectura.css',
     'css/terminos.css',
+    'css/admin.css',
     'css/proyecciones.css',
     'css/recepcion.css',
     'js/aparecer.js',
@@ -59,6 +61,8 @@ const ARCHIVOS = [
     'js/libros/dentro-del-bosque.js',
     'js/libros/el-umbrante.js',
     'js/landing.js',
+    'js/ligero.js',
+    'js/admin.js',
     'js/logros.js',
     'js/laboratorio.js',
     'js/navegacion.js',

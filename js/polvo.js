@@ -50,6 +50,9 @@ const Polvo = (function () {
     let ultimo = 0, corriendo = false, tiempo = 0;
     // En celulares y tabletas: menos partículas y 30 cuadros por segundo (ahorra batería)
     const ligero = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 820;
+    // Modo ligero (js/ligero.js, equipos modestos): además, menos de la mitad de partículas
+    const modoLigero = document.documentElement.classList.contains('ligero');
+    const saltarCuadros = ligero || modoLigero;
     let saltar = false;
 
     // Un "sprite" (círculo de luz difuminado) por color: dibujarlo es muy barato
@@ -94,7 +97,7 @@ const Polvo = (function () {
         const antes = { ancho: ancho, alto: alto };
         ancho = lienzo.clientWidth || window.innerWidth;
         alto = lienzo.clientHeight || window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, ligero ? 1.25 : 2);
+        dpr = Math.min(window.devicePixelRatio || 1, modoLigero ? 1 : ligero ? 1.25 : 2);
         // En pantallas enormes (4K, proyectores) el lienzo no pasa de ~2560 × 1440 píxeles reales:
         // el polvo se ve igual y no le quita memoria de video a la escena
         dpr = Math.min(dpr, Math.sqrt(2560 * 1440 / Math.max(1, ancho * alto)));
@@ -103,7 +106,8 @@ const Polvo = (function () {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         const minimo = ligero ? Math.round(CONFIG_POLVO.minimo * 0.7) : CONFIG_POLVO.minimo;
-        const cuantas = Math.max(minimo, Math.min(CONFIG_POLVO.maximo, Math.round(ancho * alto / CONFIG_POLVO.densidad)));
+        let cuantas = Math.max(minimo, Math.min(CONFIG_POLVO.maximo, Math.round(ancho * alto / CONFIG_POLVO.densidad)));
+        if (modoLigero) cuantas = Math.round(cuantas * 0.4);
         if (!particulas.length) {
             for (let i = 0; i < cuantas; i++) particulas.push(nueva());
         } else {
@@ -127,7 +131,7 @@ const Polvo = (function () {
     function suave(t) { return t * t * (3 - 2 * t); }
 
     function dibujar(ahora) {
-        if (ligero) {
+        if (saltarCuadros) {
             saltar = !saltar;
             if (saltar) {
                 if (debeCorrer()) requestAnimationFrame(dibujar); else { corriendo = false; ultimo = 0; }

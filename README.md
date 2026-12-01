@@ -116,11 +116,23 @@ Para registrarse hay que aceptar los términos. La cuenta (nombre y correo) se g
 
 ## Base de datos (IndexedDB)
 Las cuentas se guardan en **IndexedDB**, la base de datos del navegador (no hay servidor):
-- `js/bd.js`: abre la base `oniria` y ofrece el CRUD genérico (`BD.crear`, `BD.leer`, `BD.leerTodos`, `BD.actualizar`, `BD.eliminar`). Almacén `usuarios` con clave `correo`.
+- `js/bd.js`: abre la base `oniria` (versión 2) y ofrece el CRUD genérico (`BD.crear`, `BD.leer`, `BD.leerTodos`, `BD.buscar`, `BD.actualizar`, `BD.eliminar`, `BD.vaciar`).
+  - Almacén `usuarios` (clave `correo`, índices `nombre` y `rol`): cada cuenta tiene rol `huesped` o `admin`.
+  - Almacén `bitacora` (clave automática, índice `fecha`): lo que hace cada administrador.
+  - Al pasar de la versión 1 a la 2, las cuentas que ya existían reciben el rol `huesped` sin perder datos.
 - `js/sesion.js`: usa ese CRUD para las cuentas. **Crear** al registrarse, **leer** al iniciar sesión, **actualizar** el nombre y **eliminar** la cuenta (con todo su progreso) desde *Mi perfil → Tu cuenta* (`js/cuenta.js`).
 - Para verla: `F12` → Application → IndexedDB → `oniria` → `usuarios`.
 - Si el navegador no permite IndexedDB (algunos modos privados), las cuentas se guardan en localStorage como respaldo. Las cuentas creadas en versiones anteriores se pasan solas a IndexedDB.
 - El progreso (tokens, logros, avatar, oniris) sigue en localStorage, una clave por correo.
+
+## Panel de administrador (`admin.html`)
+Para el equipo de Oniria y las demostraciones. Se entra desde *Mi perfil → Tu cuenta → Acceso de administrador*; con el PIN (de fábrica: `oniria2026`) la cuenta abierta recibe el rol `admin`, y desde entonces el menú de usuario muestra el enlace al panel.
+- **Cuentas:** CRUD completo sobre todas las cuentas del navegador: crear cuentas de prueba, buscar, filtrar por rol (usa el índice `rol`), cambiar nombre y rol, eliminar.
+- **Herramientas de demostración** por cuenta: +50 / +200 tokens, dejar en 0, *pase libre* (todo desbloqueado sin gastar), reiniciar logros, reiniciar oniris, borrar todo el progreso. Las acciones peligrosas piden un segundo toque.
+- **La app:** estado del service worker y su caché, *Buscar actualización*, *Reinstalar la app* (borra la caché y el service worker) y descarga de un respaldo de las cuentas en JSON.
+- **Bitácora:** cada acción queda guardada en IndexedDB.
+- **Cambiar el PIN:** en `admin.html` abre la consola (`F12`) y escribe `await OniriaAdmin.huella('nuevo-pin')`; copia el resultado en `PIN_HUELLA` (arriba de `js/admin.js`). El PIN nunca se guarda tal cual, solo su huella SHA-256.
+- Es una simulación: sin servidor, el panel administra solo los datos de ese navegador, y alguien con conocimientos podría darse el rol desde las herramientas del navegador. En producción los permisos se validarían en un servidor.
 
 ## Novedades
 - **Recepción:** nueva escena de la entrada con la puerta que se abre; "El demonio del rencor" (Wiltmit) reemplaza a "Más allá del umbral" en la Biblioteca; video de pruebas de animación del Umbrante en el canal Oniria Estudio (extra con tokens).

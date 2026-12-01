@@ -178,6 +178,27 @@
     }
 }
 
+/* Modo ligero (js/ligero.js): sin desenfoque ni lente, que son lo más
+   pesado de dibujar en equipos modestos. El vidrio queda como un tinte
+   semitransparente; el resto de la página se ve igual. */
+.ligero :where(.portada-nav, .portada-acceso, .boton-cristal, .destacado__panel, .destacado__mensaje, .fabrica-mision .vidrio, .lab-panel, .reproducir) {
+    --vl-fondo: var(--vl-luz), rgb(var(--vl-tinte-r) var(--vl-tinte-g) var(--vl-tinte-b) / 0.8);
+    --vl-filtro: none;
+    --vl-lente: ;
+}
+
+.ligero *,
+.ligero *::before,
+.ligero *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* El ajuste de intensidad del vidrio no aplica en modo ligero */
+.ligero .menu-usuario__ajuste--vidrio {
+    display: none;
+}
+
 @media (forced-colors: active) {
     :where(.portada-nav, .portada-acceso, .boton-cristal, .destacado__panel, .destacado__mensaje, .fabrica-mision .vidrio, .lab-panel, .reproducir) {
         --vl-fondo: Canvas;

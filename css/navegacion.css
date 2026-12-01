@@ -328,6 +328,43 @@ a.barra__enlace:focus-visible {
     accent-color: var(--color-recompensa);
 }
 
+.menu-usuario__admin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: -4px 0 14px;
+    padding: 9px 14px;
+    border: 1px solid rgba(229, 184, 75, 0.55);
+    border-radius: 12px;
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-brillo);
+    text-decoration: none;
+}
+
+.menu-usuario__admin:hover {
+    background: rgba(229, 184, 75, 0.14);
+}
+
+.menu-usuario__ajuste select {
+    width: 100%;
+    min-height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--vidrio-borde);
+    border-radius: var(--radio-chico);
+    background: var(--color-principal);
+    color: var(--color-blanco);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.menu-usuario__ajuste select:focus-visible {
+    outline: 2px solid var(--color-brillo);
+    outline-offset: 2px;
+}
+
 /* Botón del elevador (solo en celular y tablet) */
 .boton-elevador {
     display: none;

@@ -210,11 +210,24 @@ const Movimiento = (function () {
                 '<button class="boton-icono" type="button" id="botonUsuario" aria-expanded="false" aria-controls="menuUsuario" aria-label="Menú de usuario">' + iconoUsuario + '</button>' +
                 '<div class="menu-usuario" id="menuUsuario" hidden>' +
                     '<div class="menu-usuario__cabeza"><span class="menu-usuario__avatar" id="menuAvatar" aria-hidden="true"></span>' +
-                        '<div><p>Visitante registrado</p><strong>' + escapar(usuario.nombre) + '</strong></div></div>' +
+                        '<div><p>' + (Sesion.esAdmin && Sesion.esAdmin() ? 'Administrador' : 'Visitante registrado') + '</p><strong>' + escapar(usuario.nombre) + '</strong></div></div>' +
                     '<a class="menu-usuario__perfil" href="perfil.html">Mi perfil y avatar <span aria-hidden="true">→</span></a>' +
-                    '<label class="menu-usuario__ajuste" for="ajusteVidrio">Intensidad del vidrio' +
+                    // Solo las cuentas administradoras ven el acceso directo al panel (admin.html revisa el rol de nuevo)
+                    (Sesion.esAdmin && Sesion.esAdmin()
+                        ? '<a class="menu-usuario__admin" href="admin.html">Panel de administrador <span aria-hidden="true">→</span></a>'
+                        : '') +
+                    '<label class="menu-usuario__ajuste menu-usuario__ajuste--vidrio" for="ajusteVidrio">Intensidad del vidrio' +
                         '<input type="range" id="ajusteVidrio" min="0" max="1.5" step="0.05" value="1">' +
                     '</label>' +
+                    (typeof OniriaLigero !== 'undefined'
+                        ? '<label class="menu-usuario__ajuste" for="modoLigero">Modo ligero' +
+                              '<select id="modoLigero">' +
+                                  '<option value="auto">Automático' + (OniriaLigero.preferencia === 'auto' ? (OniriaLigero.activo ? ' (activo)' : ' (inactivo)') : '') + '</option>' +
+                                  '<option value="si">Siempre</option>' +
+                                  '<option value="no">Nunca</option>' +
+                              '</select>' +
+                          '</label>'
+                        : '') +
                     '<button class="boton-chico" type="button" data-salir>Salir del edificio</button>' +
                 '</div>' +
             '</div>' +
@@ -266,6 +279,13 @@ const Movimiento = (function () {
 
 
     // ---------- COMPORTAMIENTO ----------
+    // Modo ligero (js/ligero.js): al elegir otra opción se guarda y la página se recarga
+    const selectorLigero = document.getElementById('modoLigero');
+    if (selectorLigero) {
+        selectorLigero.value = OniriaLigero.preferencia;
+        selectorLigero.addEventListener('change', function () { OniriaLigero.elegir(selectorLigero.value); });
+    }
+
     const botonUsuario = document.getElementById('botonUsuario');
     const menuUsuario = document.getElementById('menuUsuario');
     const botonElevador = document.getElementById('botonElevador');

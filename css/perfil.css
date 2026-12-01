@@ -361,3 +361,10 @@
 .boton-chico.cuenta__eliminar:hover {
     background: rgba(255, 120, 110, 0.15);
 }
+
+
+/* Enlace al panel de administrador (admin.html) */
+.cuenta__admin a {
+    color: var(--color-brillo);
+    font-weight: 600;
+}

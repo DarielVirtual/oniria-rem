@@ -255,13 +255,35 @@
     color: #5e3713;
 }
 
-.consola .antetitulo,
-.consola .aviso {
+.consola .antetitulo {
     color: var(--tinta-radio-suave);
+}
+
+/* Sobre el papel claro de la radio: tinta oscura y fondo más marcado (contraste alto) */
+.consola .aviso {
+    border-left-color: #a8731f;
+    background: rgba(229, 184, 75, 0.32);
+    color: var(--tinta-radio);
 }
 
 .enviado .aviso {
     margin-bottom: 16px;
+}
+
+/* "Enviar otro mensaje": tinta oscura sobre el papel claro */
+.enviado .boton-chico {
+    min-height: 42px;
+    padding: 0.55em 1.2em;
+    border: 2px solid var(--tinta-radio);
+    color: var(--tinta-radio);
+    font-size: 0.95rem;
+}
+
+.enviado .boton-chico:hover,
+.enviado .boton-chico:focus-visible {
+    background: var(--tinta-radio);
+    border-color: var(--tinta-radio);
+    color: #f6e7cf;
 }
 
 .enviado:focus {

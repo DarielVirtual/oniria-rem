@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script src="js/ligero.js"></script>
+    <title>Panel de administrador · Oniria</title>
+    <meta name="robots" content="noindex">
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#11162b">
+    <link rel="icon" type="image/svg+xml" href="assets/iconos/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/iconos/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+
+    <link rel="preload" href="assets/fuentes/unbounded.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/fuentes/space-grotesk.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/navegacion.css">
+    <link rel="stylesheet" href="css/laboratorio.css">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/admin.css">
+
+    <script src="js/bd.js"></script>
+    <script src="js/sesion.js"></script>
+    <script>Sesion.exigir();</script>
+</head>
+
+<!-- =========================================================
+     PANEL DE ADMINISTRADOR (js/admin.js)
+     - Acceso: la cuenta abierta se vuelve administradora con un PIN.
+     - Cuentas: CRUD completo sobre TODAS las cuentas del dispositivo
+       (IndexedDB, almacén "usuarios").
+     - Herramientas de demostración: tokens, pase libre, reiniciar
+       logros, oniris o todo el progreso de una cuenta.
+     - La app: versión del service worker, buscar actualización,
+       reinstalar (borrar caché).
+     - Bitácora: lo que hizo cada administrador (almacén "bitacora").
+     Prototipo sin servidor: administra solo los datos de ESTE navegador.
+========================================================== -->
+
+<body class="interior" data-pagina="admin">
+
+    <div id="navegacion"></div>
+
+    <main class="laboratorio perfil admin">
+
+        <header class="perfil-tarjeta admin-cabeza">
+            <div class="admin-cabeza__sello" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.1 8.6 7.5 10 4.4-1.4 7.5-5.4 7.5-10V5.6L12 2.8z"/><path d="m8.8 12 2.2 2.2 4.4-4.6"/></svg>
+            </div>
+            <div class="perfil-tarjeta__datos">
+                <p class="antetitulo">Equipo de Oniria</p>
+                <h1>Panel de administrador</h1>
+                <p class="perfil-tarjeta__titulo" id="adminQuien">Revisando tu acceso…</p>
+                <ul class="perfil-cifras" id="adminCifras" hidden>
+                    <li><strong id="cifraCuentas">0</strong><span>cuentas</span></li>
+                    <li><strong id="cifraAdmins">0</strong><span>administradores</span></li>
+                    <li><strong id="cifraVersion">—</strong><span>versión de la app</span></li>
+                    <li><strong id="cifraBD">—</strong><span>base de datos</span></li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- ACCESO: se muestra si la cuenta abierta no es administradora -->
+        <section class="lab-panel admin-acceso" id="panelAcceso" aria-labelledby="tituloAcceso" hidden>
+            <h2 id="tituloAcceso">Acceso de administrador</h2>
+            <p class="lab-panel__nota">Este panel es para el equipo de Oniria. Escribe el PIN de administrador para dar a tu cuenta el rol de administrador en este navegador.</p>
+            <form class="cuenta__form" id="formAcceso">
+                <label for="pinAcceso">PIN de administrador</label>
+                <div class="cuenta__fila">
+                    <input type="password" id="pinAcceso" required autocomplete="off" maxlength="40">
+                    <button class="boton boton--dorado" type="submit">Entrar al panel</button>
+                </div>
+                <p class="cuenta__mensaje" id="mensajeAcceso" role="status"></p>
+            </form>
+        </section>
+
+        <!-- AVISO: sin IndexedDB no hay panel -->
+        <section class="lab-panel" id="panelSinBD" hidden>
+            <h2>Panel no disponible</h2>
+            <p class="lab-panel__nota">Este navegador no permite usar la base de datos local (IndexedDB), por ejemplo en algunos modos privados. Abre Oniria en una ventana normal.</p>
+        </section>
+
+        <div class="admin-contenido" id="panelAdmin" hidden>
+
+            <!-- CUENTAS: CRUD de todas las cuentas -->
+            <section class="lab-panel" aria-labelledby="tituloCuentas">
+                <div class="logros__cabeza">
+                    <h2 id="tituloCuentas">Cuentas</h2>
+                    <p class="logros__cuenta" id="cuentaCuentas"></p>
+                </div>
+                <p class="lab-panel__nota">Todas las cuentas registradas en este navegador. Toca una para ver su progreso, editarla o usar las herramientas de demostración.</p>
+
+                <div class="admin-filtros">
+                    <label class="admin-campo">Buscar
+                        <input type="search" id="filtroTexto" placeholder="Nombre o correo" autocomplete="off">
+                    </label>
+                    <label class="admin-campo">Rol
+                        <select id="filtroRol">
+                            <option value="">Todos</option>
+                            <option value="huesped">Huéspedes</option>
+                            <option value="admin">Administradores</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="admin-cuentas" id="listaCuentas"></div>
+
+                <details class="admin-nueva">
+                    <summary>Crear una cuenta de prueba</summary>
+                    <form class="admin-form" id="formNueva">
+                        <label class="admin-campo">Nombre o apodo
+                            <input type="text" id="nuevaNombre" required maxlength="30" autocomplete="off">
+                        </label>
+                        <label class="admin-campo">Correo
+                            <input type="email" id="nuevaCorreo" required autocomplete="off">
+                        </label>
+                        <label class="admin-campo">Rol
+                            <select id="nuevaRol">
+                                <option value="huesped">Huésped</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                        </label>
+                        <button class="boton boton--dorado" type="submit">Crear cuenta</button>
+                        <p class="cuenta__mensaje" id="mensajeNueva" role="status"></p>
+                    </form>
+                </details>
+            </section>
+
+            <!-- LA APP: service worker y caché -->
+            <section class="lab-panel" aria-labelledby="tituloApp">
+                <h2 id="tituloApp">La app en este dispositivo</h2>
+                <dl class="cuenta__datos" id="datosApp">
+                    <div><dt>Service worker</dt><dd id="appSW">—</dd></div>
+                    <div><dt>Caché</dt><dd id="appCache">—</dd></div>
+                    <div><dt>Base de datos</dt><dd id="appBD">—</dd></div>
+                    <div><dt>Modo ligero</dt><dd id="appLigero">—</dd></div>
+                </dl>
+                <div class="admin-botones">
+                    <button class="boton-chico" type="button" id="buscarActualizacion">Buscar actualización</button>
+                    <button class="boton-chico admin-peligro" type="button" id="reinstalarApp" data-confirmar="¿Seguro? Toca otra vez para reinstalar">Reinstalar la app (borrar caché)</button>
+                    <button class="boton-chico" type="button" id="descargarRespaldo">Descargar respaldo de cuentas (JSON)</button>
+                </div>
+                <p class="cuenta__mensaje" id="mensajeApp" role="status"></p>
+            </section>
+
+            <!-- BITÁCORA -->
+            <section class="lab-panel perfil-historial" aria-labelledby="tituloBitacora">
+                <div class="logros__cabeza">
+                    <h2 id="tituloBitacora">Bitácora</h2>
+                    <button class="boton-chico admin-peligro" type="button" id="vaciarBitacora" data-confirmar="¿Seguro? Toca otra vez para vaciarla">Vaciar bitácora</button>
+                </div>
+                <p class="lab-panel__nota">Cada acción del panel queda registrada en la base de datos (almacén "bitacora").</p>
+                <ul class="historial" id="listaBitacora"></ul>
+            </section>
+
+            <section class="lab-panel admin-salida">
+                <p class="lab-panel__nota">Al dejar de ser administrador, tu cuenta vuelve a ser de huésped. Podrás regresar con el PIN.</p>
+                <button class="boton-chico admin-peligro" type="button" id="dejarAdmin" data-confirmar="¿Seguro? Toca otra vez">Dejar de ser administrador</button>
+            </section>
+
+            <p class="aviso admin-aviso">Prototipo académico sin servidor: el panel administra solo las cuentas y el progreso guardados en este navegador. En producción, los permisos se validarían en un servidor.</p>
+        </div>
+
+    </main>
+
+    <div id="pie"></div>
+
+    <script src="js/navegacion.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/vidrio.js"></script>
+    <script src="js/registrar-sw.js"></script>
+
+</body>
+
+</html>

@@ -10,7 +10,7 @@
    Funciones para las demás páginas:
      Economia.saldo()                      → número de tokens
      Economia.historial()                  → movimientos, el más nuevo primero
-     Economia.desbloqueado(id)             → true / false
+     Economia.desbloqueado(id)             → true / false (siempre true con el pase libre del administrador)
      Economia.desbloquear(id, costo, concepto) → { ok, motivo, faltan }
      Economia.ganar(fuente, cantidad, concepto)→ { ok, motivo }   (fuente: 'ruleta' | 'trivia' | 'logro:<id>')
      Economia.usosHoy(fuente)              → cuántas veces se usó hoy
@@ -153,7 +153,7 @@ const Economia = (function () {
     }
 
     function desbloquear(id, costo, concepto) {
-        if (estado.desbloqueados[id]) return { ok: true, motivo: 'ya' };
+        if (estado.paseLibre || estado.desbloqueados[id]) return { ok: true, motivo: 'ya' };
         if (estado.saldo < costo) return { ok: false, motivo: 'saldo', faltan: costo - estado.saldo };
         estado.saldo -= costo;
         estado.desbloqueados[id] = new Date().toISOString();
@@ -322,7 +322,9 @@ const Economia = (function () {
         CONFIG: C,
         saldo: function () { return estado.saldo; },
         historial: function () { return estado.historial.slice(); },
-        desbloqueado: function (id) { return !!estado.desbloqueados[id]; },
+        // "Pase libre": lo activa el panel de administrador para demostraciones (todo abierto, sin gastar)
+        desbloqueado: function (id) { return !!estado.paseLibre || !!estado.desbloqueados[id]; },
+        paseLibre: function () { return !!estado.paseLibre; },
         cuantosDesbloqueados: function () { return Object.keys(estado.desbloqueados).filter(function (k) { return k.indexOf('avatar:') !== 0; }).length; },
         desbloquear: desbloquear,
         gastar: gastar,

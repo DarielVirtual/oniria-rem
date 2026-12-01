@@ -12,9 +12,15 @@
    Estas cuatro devuelven una promesa y necesitan js/bd.js en la página
    (index.html y perfil.html lo cargan). Sin IndexedDB, usan localStorage.
 
+   Cada cuenta tiene un rol: 'huesped' (todas al registrarse) o
+   'admin' (puede abrir el panel de administrador, admin.html).
+     Sesion.esAdmin()  → true si la sesión abierta es de un admin
+                         (solo para mostrar el enlace; admin.html
+                         lo vuelve a revisar en la base de datos)
+
    La sesión abierta (quién entró) se guarda aparte en localStorage
    para que todas las páginas la lean al instante:
-     Sesion.obtener()  → { nombre, correo } o null si nadie ha entrado
+     Sesion.obtener()  → { nombre, correo, rol } o null si nadie ha entrado
      Sesion.exigir()   → si nadie ha entrado, regresa al landing
      Sesion.cerrar()   → sale y regresa al landing
 
@@ -52,7 +58,7 @@ const Sesion = (function () {
 
     // Lo que se guarda como sesión abierta (solo lo necesario)
     function abrirSesion(usuario) {
-        escribir(CLAVE_SESION, { nombre: usuario.nombre, correo: usuario.correo });
+        escribir(CLAVE_SESION, { nombre: usuario.nombre, correo: usuario.correo, rol: usuario.rol || 'huesped' });
         return usuario;
     }
 
@@ -74,7 +80,7 @@ const Sesion = (function () {
         const lista = Object.keys(viejos).map(function (k) { return viejos[k]; });
         migracion = Promise.all(lista.map(function (u) {
             return BD.leer(ALMACEN, u.correo).then(function (existe) {
-                if (!existe) return BD.actualizar(ALMACEN, Object.assign({ creado: new Date().toISOString() }, u));
+                if (!existe) return BD.actualizar(ALMACEN, Object.assign({ creado: new Date().toISOString(), rol: 'huesped' }, u));
             });
         })).then(function () {
             try { localStorage.removeItem(CLAVE_USUARIOS); } catch (e) { }
@@ -145,7 +151,7 @@ const Sesion = (function () {
                 nombre: String(nombre || '').trim(),
                 creado: ahora,
                 actualizado: ahora
-            }, extra || {});
+            }, extra || {}, { rol: 'huesped' });   // toda cuenta nueva empieza como huésped
             return guardarNuevo(usuario).then(function () { return abrirSesion(usuario); });
         },
 
@@ -189,6 +195,20 @@ const Sesion = (function () {
 
         obtener: function () {
             return leer(CLAVE_SESION, null);
+        },
+
+        // Solo para la interfaz (mostrar u ocultar el enlace al panel)
+        esAdmin: function () {
+            const s = this.obtener();
+            return !!(s && s.rol === 'admin');
+        },
+
+        // Vuelve a escribir la sesión abierta con los datos de la base (por ejemplo, si cambió su rol)
+        refrescar: function () {
+            return this.leerCuenta().then(function (usuario) {
+                if (usuario) abrirSesion(usuario);
+                return usuario;
+            });
         },
 
         exigir: function () {

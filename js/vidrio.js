@@ -36,6 +36,9 @@ const SUPERFICIES = [
 
 (function () {
 
+    // En modo ligero (js/ligero.js) el vidrio es un tinte fijo: no hace falta leer el fondo
+    if (document.documentElement.classList.contains('ligero')) return;
+
     const CLAVE_AJUSTE = 'oniria-vidrio-ajuste-oscuro';   // un valor por tema (Oniria solo tiene oscuro)
     const CLAVE_MEMORIA = 'oniria-vidrio-memoria';
     const TINTE = [17, 22, 43];

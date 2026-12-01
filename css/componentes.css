@@ -236,18 +236,27 @@
     box-shadow: 0 0 0 3px rgba(184, 167, 232, 0.22);
 }
 
-/* Aviso pequeño (por ejemplo: "cuenta simulada") */
+/* Aviso (por ejemplo: "Prototipo académico…"). Grande y en negritas
+   para que se lea bien también en celular. */
 .aviso {
     margin-top: 16px;
-    padding: 10px 12px;
+    padding: 12px 16px;
 
-    border-left: 3px solid var(--color-recompensa);
-    border-radius: 6px;
-    background: rgba(229, 184, 75, 0.1);
+    border-left: 4px solid var(--color-recompensa);
+    border-radius: 8px;
+    background: rgba(229, 184, 75, 0.16);
 
-    font-size: 0.8rem;
-    line-height: 1.45;
-    color: var(--texto-suave);
+    font-family: var(--fuente-subtitulos);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.94);
+}
+
+@media (max-width: 720px) {
+    .aviso {
+        font-size: 1rem;
+    }
 }
 
 
